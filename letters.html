@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#ffe4ec">
+  <title>رسائل الحب — شودي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/core.css">
+  <style>
+    /* ---- Letters Page ---- */
+    .page-wrapper {
+      position: relative;
+      z-index: 10;
+      min-height: 100vh;
+      padding: var(--space-xl) var(--space-md) calc(var(--space-xl) + 80px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-xl);
+    }
+
+    /* ---- Envelopes Grid ---- */
+    .envelopes-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--space-lg);
+      max-width: 600px;
+      width: 100%;
+    }
+
+    @media (max-width: 480px) {
+      .envelopes-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: var(--space-md);
+      }
+    }
+
+    .envelope {
+      position: relative;
+      cursor: pointer;
+      transition: transform var(--duration-base);
+    }
+
+    .envelope:hover {
+      transform: translateY(-8px) scale(1.04);
+    }
+
+    .envelope.opened {
+      opacity: 0.5;
+      transform: scale(0.95);
+    }
+
+    .envelope-body {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 3/2;
+      background: linear-gradient(135deg, #F5E6D3, #E6D3C0);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+      transition: box-shadow var(--duration-base);
+    }
+
+    .envelope:hover .envelope-body {
+      box-shadow: var(--shadow-lg), 0 0 30px rgba(157, 78, 221, 0.15);
+    }
+
+    .envelope-pattern {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(107, 58, 82, 0.3), transparent 70%);
+      opacity: 0.4;
+    }
+
+    .envelope-seal {
+      position: absolute;
+      bottom: -15px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10;
+    }
+
+    /* ---- Wax Seal ---- */
+    .wax-seal {
+      width: 50px;
+      height: 50px;
+      background: linear-gradient(135deg, #8B0000, #DC143C);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 15px rgba(139, 0, 0, 0.4);
+      transition: all var(--duration-base);
+      position: relative;
+    }
+
+    .wax-seal::before {
+      content: '';
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.3), transparent);
+    }
+
+    .wax-seal.broken {
+      animation: sealBreak 0.5s ease-out forwards;
+    }
+
+    @keyframes sealBreak {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+      100% { transform: scale(0) rotate(180deg); opacity: 0; }
+    }
+
+    .seal-heart {
+      width: 16px;
+      height: 16px;
+      background: #ff8fab;
+      position: relative;
+      transform: rotate(-45deg);
+      z-index: 1;
+    }
+
+    .seal-heart::before,
+    .seal-heart::after {
+      content: '';
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: inherit;
+    }
+
+    .seal-heart::before { top: -50%; left: 0; }
+    .seal-heart::after { top: 0; left: 50%; }
+
+    .envelope-label {
+      text-align: center;
+      margin-top: 22px;
+      font-size: var(--text-sm);
+      color: #9d4edd;
+      transition: color var(--duration-base);
+      font-family: var(--font-display);
+    }
+
+    .envelope:hover .envelope-label {
+      color: #ff006e;
+    }
+
+    /* ---- Letter Modal ---- */
+    .letter-view {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(255, 228, 236, 0.92);
+      z-index: var(--z-modal);
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-md);
+    }
+
+    .letter-view.show {
+      display: flex;
+      animation: fadeIn 0.5s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .letter-paper-open {
+      background: linear-gradient(135deg, #FFF8DC, #FFEFD5);
+      border-radius: var(--radius-lg);
+      padding: var(--space-xl);
+      max-width: 550px;
+      width: 100%;
+      max-height: 80vh;
+      overflow-y: auto;
+      position: relative;
+      box-shadow: var(--shadow-lg);
+      animation: paperSlide 0.6s ease-out;
+    }
+
+    @keyframes paperSlide {
+      from { transform: translateY(50px) scale(0.9); opacity: 0; }
+      to { transform: translateY(0) scale(1); opacity: 1; }
+    }
+
+    @media (max-width: 480px) {
+      .letter-paper-open {
+        padding: var(--space-lg);
+      }
+    }
+
+    .paper-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: var(--space-lg);
+      padding-bottom: var(--space-md);
+      border-bottom: 2px solid rgba(157, 78, 221, 0.2);
+    }
+
+    .paper-stamp {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #9d4edd, #7b2cbf);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 20px rgba(157, 78, 221, 0.25);
+    }
+
+    .paper-stamp::after {
+      content: '';
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #fff;
+      opacity: 0.8;
+    }
+
+    .paper-date {
+      font-size: var(--text-xs);
+      color: #8a5a72;
+      font-family: var(--font-display);
+    }
+
+    .paper-content {
+      font-family: var(--font-body);
+      font-size: var(--text-base);
+      color: #4a0e2e;
+      line-height: 2.4;
+      text-align: center;
+      margin-bottom: var(--space-lg);
+    }
+
+    .paper-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: var(--space-md);
+      border-top: 1px solid rgba(157, 78, 221, 0.15);
+    }
+
+    .paper-signature {
+      font-family: var(--font-body);
+      font-size: var(--text-base);
+      color: #7b2cbf;
+      font-style: italic;
+    }
+
+    .paper-seal-bottom {
+      width: 36px;
+      height: 36px;
+      background: linear-gradient(135deg, #8B0000, #DC143C);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0.6;
+    }
+
+    .seal-mark {
+      width: 12px;
+      height: 12px;
+      background: #ff8fab;
+      position: relative;
+      transform: rotate(-45deg);
+    }
+
+    .seal-mark::before,
+    .seal-mark::after {
+      content: '';
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: inherit;
+    }
+
+    .seal-mark::before { top: -50%; left: 0; }
+    .seal-mark::after { top: 0; left: 50%; }
+
+    .paper-close {
+      display: block;
+      margin: var(--space-xl) auto 0;
+      padding: var(--space-sm) var(--space-xl);
+      background: linear-gradient(135deg, #9d4edd, #7b2cbf);
+      border: none;
+      border-radius: var(--radius-xl);
+      color: #fff;
+      font-family: var(--font-display);
+      font-size: var(--text-base);
+      cursor: pointer;
+      transition: transform var(--duration-fast), box-shadow var(--duration-base);
+      min-height: 44px;
+      min-width: 120px;
+    }
+
+    .paper-close:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 40px rgba(157, 78, 221, 0.3), 0 0 80px rgba(157, 78, 221, 0.15);
+    }
+  </style>
+</head>
+<body data-page="letters" data-palette="lilac">
+  <div id="bg3d" aria-hidden="true"></div>
+
+  <nav class="cinematic-nav" aria-label="التنقل الرئيسي">
+    <a href="index.html" class="nav-link" aria-label="الرئيسية"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span>الرئيسية</span></a>
+    <a href="countdown.html" class="nav-link" aria-label="العد التنازلي"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>العد</span></a>
+    <a href="hero.html" class="nav-link" aria-label="ملكتي"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span>ملكتي</span></a>
+    <a href="lily.html" class="nav-link" aria-label="اليلك"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C10 4 6 7 6 11c0 3.5 2.5 6 6 9 3.5-3 6-5.5 6-9 0-4-4-7-6-9z"/></svg><span>اليلك</span></a>
+    <a href="gallery.html" class="nav-link" aria-label="الذكريات"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg><span>الذكريات</span></a>
+    <a href="music.html" class="nav-link" aria-label="الموسيقى"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg><span>الموسيقى</span></a>
+  </nav>
+
+  <main class="page-wrapper">
+    <h1 class="display-title display-title--1 text-gradient-purple reveal">رسائل من القلب</h1>
+
+    <!-- Envelopes -->
+    <div class="envelopes-grid glass-card" id="envelopesGrid">
+      <div class="envelope" data-letter="0" role="button" tabindex="0" aria-label="افتح رسالة الأولى">
+        <div class="envelope-body">
+          <div class="envelope-pattern" aria-hidden="true"></div>
+          <div class="envelope-seal">
+            <div class="wax-seal" id="seal0">
+              <div class="seal-heart" aria-hidden="true"></div>
+            </div>
+          </div>
+        </div>
+        <div class="envelope-label">رسالة الأولى</div>
+      </div>
+
+      <div class="envelope" data-letter="1" role="button" tabindex="0" aria-label="افتح رسالة الحب">
+        <div class="envelope-body">
+          <div class="envelope-pattern" aria-hidden="true"></div>
+          <div class="envelope-seal">
+            <div class="wax-seal" id="seal1">
+              <div class="seal-heart" aria-hidden="true"></div>
+            </div>
+          </div>
+        </div>
+        <div class="envelope-label">رسالة الحب</div>
+      </div>
+
+      <div class="envelope" data-letter="2" role="button" tabindex="0" aria-label="افتح رسالة الوفاء">
+        <div class="envelope-body">
+          <div class="envelope-pattern" aria-hidden="true"></div>
+          <div class="envelope-seal">
+            <div class="wax-seal" id="seal2">
+              <div class="seal-heart" aria-hidden="true"></div>
+            </div>
+          </div>
+        </div>
+        <div class="envelope-label">رسالة الوفاء</div>
+      </div>
+
+      <div class="envelope" data-letter="3" role="button" tabindex="0" aria-label="افتح رسالة الأبد">
+        <div class="envelope-body">
+          <div class="envelope-pattern" aria-hidden="true"></div>
+          <div class="envelope-seal">
+            <div class="wax-seal" id="seal3">
+              <div class="seal-heart" aria-hidden="true"></div>
+            </div>
+          </div>
+        </div>
+        <div class="envelope-label">رسالة الأبد</div>
+      </div>
+    </div>
+
+    <!-- Letter Modal -->
+    <div class="letter-view" id="letterView" role="dialog" aria-modal="true" aria-label="عرض الرسالة">
+      <div class="letter-paper-open">
+        <div class="paper-header">
+          <div class="paper-stamp" aria-hidden="true"></div>
+          <div class="paper-date" id="paperDate"></div>
+        </div>
+        <div class="paper-content" id="paperContent"></div>
+        <div class="paper-footer">
+          <div class="paper-signature" id="paperSignature">— حبيبكِ</div>
+          <div class="paper-seal-bottom" aria-hidden="true">
+            <div class="seal-mark"></div>
+          </div>
+        </div>
+        <button class="paper-close" id="paperClose" aria-label="إغلاق الرسالة">إغلاق</button>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="js/engine3d.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/core.js"></script>
+  <script>
+    (function() {
+      'use strict';
+      if (window.Engine3D) Engine3D.init();
+
+      /* ---- Love Letters ---- */
+      const loveLetters = [
+        {
+          title: "رسالة الأولى",
+          content: `شودي الحبيبة،
+
+في أول يوم عرفتكِ فيه، شعرتُ أن قلبي وجد منزله.
+لم أكن أعلم أن الحب يمكن أن يكون بهذا الجمال،
+بهذا العمق، بهذه السعادة التي لا تُوصف.
+
+أنتِ البداية الجميلة لكل يوم،
+والنهاية الهادئة لكل ليلة.
+أحبكِ.`
+        },
+        {
+          title: "رسالة الحب",
+          content: `حبيبتي شودي،
+
+أحبكِ أكثر مما تتخيلين،
+أكثر مما أستطيع أن أعبر،
+أكثر مما تستحقين.
+
+أحبكِ في صمتكِ وفي ضحكتكِ،
+في غضبكِ وفي هدوئكِ،
+في كل تفاصيلكِ التي تجعلكِ أنتِ.
+
+أنتِ حبي، وعالمي، وكل شيء.`
+        },
+        {
+          title: "رسالة الوفاء",
+          content: `شودي الغالية،
+
+أعدكِ أن أكون دائماً بجانبكِ،
+في السراء والضراء،
+في الصحة والسقم،
+في الغنى والفقر.
+
+أعدكِ أن أحبكِ كل يوم أكثر من اليوم الذي قبله،
+أن أحترمكِ، أن أقدركِ، أن أدعمكِ.
+
+هذا وعد من قلب يدق باسمكِ فقط.`
+        },
+        {
+          title: "رسالة الأبد",
+          content: `إلى شودي - إلى الأبد،
+
+لا أعرف ماذا يخبئ المستقبل،
+لكني أعرف شيئاً واحداً بيقين:
+أنني أريدكِ فيه.
+
+أريدكِ في كل أيامي،
+في كل لحظاتي،
+في كل أحلامي.
+
+إلى الأبد يا شهد.
+إلى ما لا نهاية.`
+        }
+      ];
+
+      /* ---- Init ---- */
+      document.addEventListener('DOMContentLoaded', () => {
+        initEnvelopes();
+      });
+
+      /* ---- Envelopes ---- */
+      function initEnvelopes() {
+        const envelopes = document.querySelectorAll('.envelope');
+
+        envelopes.forEach((envelope) => {
+          envelope.addEventListener('click', () => {
+            const letterIndex = parseInt(envelope.getAttribute('data-letter'));
+            openLetter(envelope, letterIndex);
+          });
+
+          envelope.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              const letterIndex = parseInt(envelope.getAttribute('data-letter'));
+              openLetter(envelope, letterIndex);
+            }
+          });
+        });
+      }
+
+      function openLetter(envelope, index) {
+        const seal = envelope.querySelector('.wax-seal');
+        const letterView = document.getElementById('letterView');
+        const paperContent = document.getElementById('paperContent');
+        const paperDate = document.getElementById('paperDate');
+
+        // Break seal
+        seal.classList.add('broken');
+        createSealParticles(seal);
+
+        setTimeout(() => {
+          const letter = loveLetters[index];
+
+          paperContent.innerHTML = `
+            <h3 style="color: #7b2cbf; margin-bottom: var(--space-md); font-family: var(--font-body);">${letter.title}</h3>
+            <p style="white-space: pre-line;">${letter.content}</p>
+          `;
+
+          const today = new Date();
+          paperDate.textContent = today.toLocaleDateString('ar-SA', {
+            year: 'numeric',
+            month: 'long',
+            day: 'numeric'
+          });
+
+          letterView.classList.add('show');
+          animatePaperContent();
+        }, 600);
+
+        // Close handlers - attach once per open
+        const paperClose = document.getElementById('paperClose');
+        const closeHandler = () => {
+          letterView.classList.remove('show');
+          envelope.classList.add('opened');
+        };
+
+        paperClose.onclick = closeHandler;
+
+        letterView.onclick = (e) => {
+          if (e.target === letterView) {
+            closeHandler();
+          }
+        };
+
+        // Escape to close
+        const escHandler = (e) => {
+          if (e.key === 'Escape') {
+            closeHandler();
+            document.removeEventListener('keydown', escHandler);
+          }
+        };
+        document.addEventListener('keydown', escHandler);
+      }
+
+      /* ---- Seal Break Particles ---- */
+      function createSealParticles(seal) {
+        const rect = seal.getBoundingClientRect();
+
+        for (let i = 0; i < 10; i++) {
+          const particle = document.createElement('div');
+          particle.style.cssText = `
+            position: fixed;
+            left: ${rect.left + rect.width / 2}px;
+            top: ${rect.top + rect.height / 2}px;
+            width: 6px;
+            height: 6px;
+            background: #DC143C;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 1000;
+          `;
+
+          document.body.appendChild(particle);
+
+          const angle = (Math.PI * 2 * i) / 10;
+          const velocity = 30 + Math.random() * 40;
+          let x = 0, y = 0;
+          let opacity = 1;
+
+          function animate() {
+            x += Math.cos(angle) * velocity * 0.016;
+            y += Math.sin(angle) * velocity * 0.016 + 20 * 0.016;
+            opacity -= 0.03;
+
+            particle.style.transform = `translate(${x}px, ${y}px)`;
+            particle.style.opacity = opacity;
+
+            if (opacity > 0) {
+              requestAnimationFrame(animate);
+            } else {
+              particle.remove();
+            }
+          }
+
+          requestAnimationFrame(animate);
+        }
+      }
+
+      /* ---- Paper Content Fade In ---- */
+      function animatePaperContent() {
+        const content = document.getElementById('paperContent');
+        content.style.opacity = '0';
+        content.style.transition = 'opacity 0.5s ease';
+
+        setTimeout(() => {
+          content.style.opacity = '1';
+        }, 100);
+      }
+    })();
+  </script>
+</body>
+</html>

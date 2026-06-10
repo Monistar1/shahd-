@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#ffe4ec">
+  <title>إلى الأبد — شهد</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/core.css">
+  <style>
+    /* ---- Footer Page ---- */
+    .page-wrapper {
+      position: relative;
+      z-index: 10;
+      min-height: 100vh;
+      padding: var(--space-xl) var(--space-md) calc(var(--space-xl) + 80px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-xl);
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: var(--text-xl);
+      color: #ff006e;
+      margin-bottom: var(--space-md);
+      text-shadow: 0 0 20px rgba(255, 0, 110, 0.15);
+    }
+
+    /* ---- Love Counter ---- */
+    .love-counter-section {
+      text-align: center;
+      width: 100%;
+    }
+
+    .love-counter {
+      background: rgba(255, 255, 255, 0.5);
+      border: 2px solid rgba(255, 143, 171, 0.35);
+      border-radius: var(--radius-lg);
+      padding: var(--space-xl) var(--space-xl);
+      backdrop-filter: blur(10px);
+      position: relative;
+      overflow: hidden;
+      display: inline-block;
+      max-width: 90vw;
+    }
+
+    .counter-digit {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 8vw, 4rem);
+      font-weight: 800;
+      color: #ff006e;
+      text-shadow: 0 0 40px rgba(255, 0, 110, 0.25), 0 0 80px rgba(157, 78, 221, 0.1);
+      line-height: 1;
+      animation: counterPulse 2s ease-in-out infinite;
+    }
+
+    @keyframes counterPulse {
+      0%, 100% { transform: scale(1); text-shadow: 0 0 40px rgba(255, 0, 110, 0.25), 0 0 80px rgba(157, 78, 221, 0.1); }
+      50% { transform: scale(1.05); text-shadow: 0 0 50px rgba(255, 0, 110, 0.35); }
+    }
+
+    .counter-unit {
+      font-size: var(--text-base);
+      color: #9d4edd;
+      margin-top: var(--space-sm);
+    }
+
+    .counter-hearts {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .counter-heart {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      background: #ff8fab;
+      position: relative;
+      transform: rotate(-45deg);
+      animation: floatHeart 3s ease-in-out infinite;
+      opacity: 0.6;
+    }
+
+    .counter-heart::before,
+    .counter-heart::after {
+      content: '';
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: inherit;
+    }
+
+    .counter-heart::before { top: -50%; left: 0; }
+    .counter-heart::after { top: 0; left: 50%; }
+
+    @keyframes floatHeart {
+      0%, 100% { transform: translateY(0) scale(1) rotate(-45deg); opacity: 0.6; }
+      50% { transform: translateY(-20px) scale(1.2) rotate(-45deg); opacity: 1; }
+    }
+
+    /* ---- Rotating Quotes ---- */
+    .quote-section {
+      max-width: 600px;
+      width: 100%;
+    }
+
+    .quote-box {
+      background: rgba(255, 255, 255, 0.45);
+      border: 1px solid rgba(255, 143, 171, 0.25);
+      border-radius: var(--radius-lg);
+      padding: var(--space-xl);
+      text-align: center;
+      backdrop-filter: blur(10px);
+      transition: all var(--duration-base);
+      min-height: 200px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-md);
+    }
+
+    .quote-box:hover {
+      border-color: rgba(255, 0, 110, 0.4);
+      box-shadow: 0 0 20px rgba(255, 0, 110, 0.15);
+    }
+
+    .quote-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #ff006e, #9d4edd);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: pulse 2s ease-in-out infinite;
+      box-shadow: 0 0 20px rgba(255, 0, 110, 0.2);
+    }
+
+    .quote-icon::after {
+      content: '';
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #fff;
+      opacity: 0.9;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+
+    .quote-text {
+      font-family: var(--font-body);
+      font-size: var(--text-lg);
+      color: #4a0e2e;
+      line-height: 2;
+      min-height: 80px;
+      transition: opacity 0.5s ease;
+    }
+
+    .quote-author {
+      font-size: var(--text-sm);
+      color: #9d4edd;
+      font-style: italic;
+      transition: opacity 0.5s ease;
+    }
+
+    /* ---- Kiss Button ---- */
+    .kiss-section {
+      position: relative;
+    }
+
+    .kiss-btn {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-md) var(--space-xl);
+      background: linear-gradient(135deg, #ff8fab, #ff006e);
+      border: none;
+      border-radius: var(--radius-xl);
+      color: #fff;
+      font-family: var(--font-display);
+      font-size: var(--text-lg);
+      cursor: pointer;
+      transition: all var(--duration-base);
+      box-shadow: 0 5px 25px rgba(255, 0, 110, 0.3);
+      min-height: 48px;
+    }
+
+    .kiss-btn:hover {
+      transform: translateY(-3px) scale(1.05);
+      box-shadow: 0 8px 35px rgba(255, 0, 110, 0.45);
+    }
+
+    .kiss-icon {
+      width: 22px;
+      height: 22px;
+      position: relative;
+      animation: kissWiggle 1s ease-in-out infinite;
+    }
+
+    .kiss-icon::before {
+      content: '';
+      position: absolute;
+      width: 18px;
+      height: 12px;
+      background: #fff;
+      border-radius: 0 0 10px 10px;
+      top: 6px;
+      left: 2px;
+    }
+
+    .kiss-icon::after {
+      content: '';
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      background: #fff;
+      border-radius: 50%;
+      top: 0;
+      left: 7px;
+    }
+
+    @keyframes kissWiggle {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(-15deg); }
+      75% { transform: rotate(15deg); }
+    }
+
+    .flying-kisses {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 100;
+    }
+
+    .flying-kiss {
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      background: #ff8fab;
+      position: relative;
+      transform: rotate(-45deg);
+      animation: flyKiss 4s ease-out forwards;
+      box-shadow: 0 0 8px #ff8fab;
+    }
+
+    .flying-kiss::before,
+    .flying-kiss::after {
+      content: '';
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: inherit;
+    }
+
+    .flying-kiss::before { top: -50%; left: 0; }
+    .flying-kiss::after { top: 0; left: 50%; }
+
+    @keyframes flyKiss {
+      0% { transform: translateY(0) scale(0) rotate(-45deg); opacity: 0; }
+      20% { opacity: 1; transform: scale(1) rotate(-45deg); }
+      100% { transform: translateY(-100vh) scale(0.5) rotate(-45deg); opacity: 0; }
+    }
+
+    /* ---- Digital Signature ---- */
+    .signature-section {
+      text-align: center;
+    }
+
+    .digital-signature {
+      background: rgba(255, 255, 255, 0.4);
+      border: 2px solid rgba(255, 143, 171, 0.25);
+      border-radius: var(--radius-lg);
+      padding: var(--space-xl);
+      position: relative;
+      backdrop-filter: blur(10px);
+      max-width: 400px;
+      margin: 0 auto;
+    }
+
+    .signature-line {
+      font-size: var(--text-base);
+      color: #9d4edd;
+      margin-bottom: var(--space-sm);
+    }
+
+    .signature-name {
+      font-family: var(--font-body);
+      font-size: clamp(1.8rem, 6vw, 2.5rem);
+      font-weight: 700;
+      color: #ff006e;
+      text-shadow: 0 0 20px rgba(255, 0, 110, 0.15);
+      margin-bottom: var(--space-sm);
+    }
+
+    .signature-date {
+      font-size: var(--text-sm);
+      color: #9d4edd;
+      margin-bottom: var(--space-md);
+    }
+
+    .signature-stamp {
+      position: absolute;
+      bottom: -25px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .stamp-circle {
+      width: 50px;
+      height: 50px;
+      background: linear-gradient(135deg, #ff006e, #9d4edd);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 20px rgba(255, 0, 110, 0.2);
+      animation: stampPulse 3s ease-in-out infinite;
+    }
+
+    .stamp-heart {
+      width: 14px;
+      height: 14px;
+      background: #fff;
+      position: relative;
+      transform: rotate(-45deg);
+    }
+
+    .stamp-heart::before,
+    .stamp-heart::after {
+      content: '';
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: inherit;
+    }
+
+    .stamp-heart::before { top: -50%; left: 0; }
+    .stamp-heart::after { top: 0; left: 50%; }
+
+    @keyframes stampPulse {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 20px rgba(255, 0, 110, 0.2); }
+      50% { transform: scale(1.1); box-shadow: 0 0 40px rgba(255, 0, 110, 0.3), 0 0 80px rgba(157, 78, 221, 0.1); }
+    }
+
+    /* ---- Pages Navigation ---- */
+    .pages-nav {
+      text-align: center;
+      max-width: 700px;
+      width: 100%;
+    }
+
+    .nav-title {
+      font-family: var(--font-display);
+      font-size: var(--text-lg);
+      color: #ff006e;
+      margin-bottom: var(--space-md);
+    }
+
+    .nav-links {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: var(--space-sm);
+    }
+
+    @media (max-width: 480px) {
+      .nav-links {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .nav-links .btn--ghost {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-sm) var(--space-md);
+      background: rgba(255, 255, 255, 0.4);
+      border: 1px solid rgba(255, 143, 171, 0.2);
+      border-radius: var(--radius-md);
+      color: #7b2cbf;
+      text-decoration: none;
+      font-size: var(--text-sm);
+      transition: all var(--duration-base);
+      backdrop-filter: blur(10px);
+      min-height: 44px;
+    }
+
+    .nav-links .btn--ghost:hover {
+      background: rgba(157, 78, 221, 0.15);
+      transform: translateY(-3px);
+      border-color: rgba(255, 0, 110, 0.35);
+      box-shadow: 0 0 20px rgba(255, 0, 110, 0.1);
+    }
+
+    /* ---- Restart ---- */
+    .restart-section {
+      margin-top: var(--space-md);
+    }
+
+    .restart-btn {
+      padding: var(--space-md) var(--space-xl);
+      background: transparent;
+      border: 2px solid rgba(255, 0, 110, 0.35);
+      border-radius: var(--radius-xl);
+      color: #ff006e;
+      font-family: var(--font-display);
+      font-size: var(--text-base);
+      cursor: pointer;
+      transition: all var(--duration-base);
+      min-height: 44px;
+    }
+
+    .restart-btn:hover {
+      background: rgba(255, 0, 110, 0.1);
+      border-color: rgba(255, 0, 110, 0.6);
+      transform: scale(1.05);
+      box-shadow: 0 0 20px rgba(255, 0, 110, 0.15);
+    }
+  </style>
+</head>
+<body data-page="footer" data-palette="rose">
+  <div id="bg3d" aria-hidden="true"></div>
+
+  <nav class="cinematic-nav" aria-label="التنقل الرئيسي">
+    <a href="index.html" class="nav-link" aria-label="الرئيسية"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span>الرئيسية</span></a>
+    <a href="countdown.html" class="nav-link" aria-label="العد التنازلي"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>العد</span></a>
+    <a href="hero.html" class="nav-link" aria-label="ملكتي"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span>ملكتي</span></a>
+    <a href="lily.html" class="nav-link" aria-label="اليلك"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C10 4 6 7 6 11c0 3.5 2.5 6 6 9 3.5-3 6-5.5 6-9 0-4-4-7-6-9z"/></svg><span>اليلك</span></a>
+    <a href="gallery.html" class="nav-link" aria-label="الذكريات"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg><span>الذكريات</span></a>
+    <a href="music.html" class="nav-link" aria-label="الموسيقى"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg><span>الموسيقى</span></a>
+  </nav>
+
+  <main class="page-wrapper">
+    <!-- Love Days Counter -->
+    <div class="love-counter-section">
+      <h2 class="section-title glass-card reveal">أيام حبنا</h2>
+      <div class="love-counter glass-card reveal reveal-delay-1" id="loveCounter">
+        <div class="counter-digit" id="counterDays">0</div>
+        <div class="counter-unit">يوم من الحب</div>
+      </div>
+      <div class="counter-hearts" id="counterHearts" aria-hidden="true"></div>
+    </div>
+
+    <!-- Rotating Quote -->
+    <div class="quote-section glass-card reveal reveal-delay-2">
+      <div class="quote-box" id="quoteBox">
+        <div class="quote-icon" aria-hidden="true"></div>
+        <p class="quote-text" id="quoteText"></p>
+        <div class="quote-author" id="quoteAuthor">— لكِ</div>
+      </div>
+    </div>
+
+    <!-- Kiss Button -->
+    <div class="kiss-section glass-card reveal reveal-delay-3">
+      <button class="kiss-btn" id="kissBtn" aria-label="أرسل قبلة">
+        <span class="kiss-icon" aria-hidden="true"></span>
+        <span class="kiss-text">أرسل قبلة</span>
+      </button>
+      <div class="flying-kisses" id="flyingKisses" aria-hidden="true"></div>
+    </div>
+
+    <!-- Digital Signature -->
+    <div class="signature-section glass-card reveal reveal-delay-4">
+      <div class="digital-signature" id="digitalSignature">
+        <div class="signature-line">بكل حبٍ ووفاء</div>
+        <div class="signature-name">إلى شودي</div>
+        <div class="signature-date" id="signatureDate"></div>
+        <div class="signature-stamp" aria-hidden="true">
+          <div class="stamp-circle">
+            <span class="stamp-heart"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pages Navigation -->
+    <div class="pages-nav glass-card reveal reveal-delay-5">
+      <h3 class="nav-title">صفحات الموقع</h3>
+      <div class="nav-links">
+        <a href="index.html" class="btn btn--ghost">البداية</a>
+        <a href="countdown.html" class="btn btn--ghost">العد التنازلي</a>
+        <a href="hero.html" class="btn btn--ghost">الهيرو</a>
+        <a href="lily.html" class="btn btn--ghost">الليلك</a>
+        <a href="gallery.html" class="btn btn--ghost">الذكريات</a>
+        <a href="balloons.html" class="btn btn--ghost">البالونات</a>
+        <a href="fireworks.html" class="btn btn--ghost">الألعاب النارية</a>
+        <a href="gift.html" class="btn btn--ghost">الهدية</a>
+        <a href="letters.html" class="btn btn--ghost">الرسائل</a>
+        <a href="music.html" class="btn btn--ghost">الموسيقى</a>
+      </div>
+    </div>
+
+    <!-- Restart -->
+    <div class="restart-section glass-card reveal reveal-delay-6">
+      <button class="restart-btn" id="restartBtn" aria-label="إعادة تشغيل الرحلة من البداية">
+        <span>ابدأ الرحلة من جديد</span>
+      </button>
+    </div>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="js/engine3d.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/core.js"></script>
+  <script>
+    (function() {
+      'use strict';
+      if (window.Engine3D) Engine3D.init();
+
+      /* ---- Config ---- */
+      const FIRST_DAY = new Date('2026-01-01T00:00:00');
+
+      const loveQuotes = [
+        { text: "أحبكِ ليس لأنكِ مثالية، بل لأنكِ أنتِ", author: "— لكِ" },
+        { text: "في عالم مليء بالفوضى، أنتِ سلامي", author: "— لكِ" },
+        { text: "كل يوم معكِ هو قصة حب جديدة", author: "— لكِ" },
+        { text: "أنتِ نجمتي التي تضيء ظلام ليالي", author: "— لكِ" },
+        { text: "حبكِ هو أجمل ما حدث في حياتي", author: "— لكِ" },
+        { text: "أريد أن أكون سبب ابتسامتكِ دائماً", author: "— لكِ" },
+        { text: "أنتِ بيتي، وأنا لن أغادر أبداً", author: "— لكِ" },
+        { text: "معكِ تتوقف الساعة وتبدأ الأحلام", author: "— لكِ" },
+        { text: "أحبكِ أكثر من الأمس وأقل من الغد", author: "— لكِ" },
+        { text: "أنتِ قصيدتي التي لا تنتهي", author: "— لكِ" }
+      ];
+
+      /* ---- Init ---- */
+      document.addEventListener('DOMContentLoaded', () => {
+        initLoveCounter();
+        initQuotes();
+        initKissButton();
+        initSignature();
+        initRestart();
+      });
+
+      /* ---- Love Counter ---- */
+      function initLoveCounter() {
+        const daysEl = document.getElementById('counterDays');
+        const heartsContainer = document.getElementById('counterHearts');
+
+        if (!daysEl) return;
+
+        function updateCounter() {
+          const now = new Date();
+          const diff = now - FIRST_DAY;
+          const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+          const displayDays = Math.max(0, days);
+
+          Core.animateNumber(daysEl, parseInt(daysEl.textContent.replace(/,/g, '')) || 0, displayDays, 2000);
+
+          if (heartsContainer && heartsContainer.children.length < 10) {
+            createFloatingHeart(heartsContainer);
+          }
+        }
+
+        updateCounter();
+        setInterval(updateCounter, 60000);
+
+        if (heartsContainer) {
+          for (let i = 0; i < 8; i++) {
+            setTimeout(() => createFloatingHeart(heartsContainer), i * 500);
+          }
+        }
+      }
+
+      function createFloatingHeart(container) {
+        const heart = document.createElement('div');
+        heart.className = 'counter-heart';
+
+        const colors = ['#ff8fab', '#9d4edd', '#ff006e', '#c4b5d4'];
+        heart.style.background = colors[Math.floor(Math.random() * colors.length)];
+        heart.style.left = Math.random() * 100 + '%';
+        heart.style.top = Math.random() * 100 + '%';
+        heart.style.animationDelay = Math.random() * 3 + 's';
+        heart.style.animationDuration = (3 + Math.random() * 2) + 's';
+
+        container.appendChild(heart);
+
+        setTimeout(() => {
+          if (heart.parentNode) {
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.top = Math.random() * 100 + '%';
+          }
+        }, 5000);
+      }
+
+      /* ---- Rotating Quotes ---- */
+      function initQuotes() {
+        const textEl = document.getElementById('quoteText');
+        const authorEl = document.getElementById('quoteAuthor');
+
+        if (!textEl || !authorEl) return;
+
+        let currentIndex = 0;
+
+        function showQuote() {
+          const quote = loveQuotes[currentIndex];
+
+          textEl.style.opacity = '0';
+          authorEl.style.opacity = '0';
+
+          setTimeout(() => {
+            textEl.textContent = quote.text;
+            authorEl.textContent = quote.author;
+
+            textEl.style.opacity = '1';
+            authorEl.style.opacity = '1';
+
+            currentIndex = (currentIndex + 1) % loveQuotes.length;
+          }, 500);
+        }
+
+        textEl.style.transition = 'opacity 0.5s ease';
+        authorEl.style.transition = 'opacity 0.5s ease';
+
+        showQuote();
+        setInterval(showQuote, 5000);
+      }
+
+      /* ---- Kiss Button ---- */
+      function initKissButton() {
+        const btn = document.getElementById('kissBtn');
+        const container = document.getElementById('flyingKisses');
+
+        if (!btn || !container) return;
+
+        btn.addEventListener('click', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+
+          for (let i = 0; i < 15; i++) {
+            setTimeout(() => {
+              createFlyingKiss(container);
+            }, i * 100);
+          }
+
+          btn.style.transform = 'scale(0.95)';
+          setTimeout(() => {
+            btn.style.transform = '';
+          }, 150);
+        });
+      }
+
+      function createFlyingKiss(container) {
+        const kiss = document.createElement('div');
+        kiss.className = 'flying-kiss';
+
+        const colors = ['#ff8fab', '#9d4edd', '#ff006e', '#c4b5d4', '#7b2cbf'];
+        kiss.style.background = colors[Math.floor(Math.random() * colors.length)];
+
+        const startX = 30 + Math.random() * 40;
+        kiss.style.left = startX + '%';
+        kiss.style.bottom = '20%';
+        kiss.style.width = (10 + Math.random() * 8) + 'px';
+        kiss.style.height = kiss.style.width;
+
+        container.appendChild(kiss);
+
+        setTimeout(() => {
+          if (kiss.parentNode) {
+            kiss.remove();
+          }
+        }, 4000);
+      }
+
+      /* ---- Digital Signature ---- */
+      function initSignature() {
+        const dateEl = document.getElementById('signatureDate');
+        if (!dateEl) return;
+
+        const today = new Date();
+        dateEl.textContent = today.toLocaleDateString('ar-SA', {
+          year: 'numeric',
+          month: 'long',
+          day: 'numeric',
+          hour: '2-digit',
+          minute: '2-digit'
+        });
+      }
+
+      /* ---- Restart ---- */
+      function initRestart() {
+        const btn = document.getElementById('restartBtn');
+
+        if (!btn) return;
+
+        btn.addEventListener('click', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+
+          document.body.style.transition = 'opacity 0.5s ease';
+          document.body.style.opacity = '0';
+
+          setTimeout(() => {
+            window.location.href = 'index.html';
+          }, 500);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

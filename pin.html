@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="بوابة الأمان — عيد ميلاد شودي">
+  <meta name="theme-color" content="#ff8fab">
+  <title>البوابة السرية — شودي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/core.css">
+  <style>
+    .pin-page {
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-6);
+    }
+
+    .pin-card {
+      width: 100%;
+      max-width: 420px;
+      text-align: center;
+      padding: var(--space-10) var(--space-8);
+    }
+
+    .pin-title {
+      font-family: var(--font-display);
+      font-size: var(--text-2xl);
+      color: var(--text-primary);
+      margin-bottom: var(--space-2);
+    }
+
+    .pin-subtitle {
+      font-size: var(--text-sm);
+      color: var(--text-muted);
+      margin-bottom: var(--space-8);
+    }
+
+    .pin-shake { animation: shakeHeart 0.5s ease; }
+
+    .pin-success-overlay {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(135deg, var(--bg-primary), var(--bg-secondary));
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: var(--space-6);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.8s var(--ease-smooth);
+    }
+
+    .pin-success-overlay.show {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .success-heart {
+      width: 100px;
+      height: 100px;
+      color: var(--accent-rose);
+      animation: heartBeat 1.2s ease-in-out infinite;
+    }
+
+    .success-text {
+      font-family: var(--font-display);
+      font-size: var(--text-2xl);
+      color: var(--text-primary);
+    }
+
+    .success-sub {
+      font-size: var(--text-base);
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body data-page="pin">
+
+  <div id="bg3d" aria-hidden="true"></div>
+
+  <main class="pin-page">
+    <div class="glass-card pin-card reveal reveal--scale">
+      <!-- Heart Lock -->
+      <div class="heart-lock" id="heartLock">
+        <svg viewBox="0 0 100 100" class="heart-lock-svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="hl-grad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#ff8fab"/>
+              <stop offset="100%" stop-color="#9d4edd"/>
+            </linearGradient>
+            <filter id="hl-glow">
+              <feGaussianBlur stdDeviation="2" result="b"/>
+              <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+          </defs>
+          <path id="heartPath" d="M50,85 C50,85 15,55 15,35 C15,20 25,10 40,10 C47,10 50,18 50,18 C50,18 53,10 60,10 C75,10 85,20 85,35 C85,55 50,85 50,85 Z" fill="url(#hl-grad)" stroke="none" filter="url(#hl-glow)"/>
+          <rect id="heartLockRect" x="42" y="35" width="16" height="14" rx="3" fill="rgba(255,255,255,0.9)" opacity="0"/>
+          <circle id="heartLockCircle" cx="50" cy="42" r="2.5" fill="#4a0e2e" opacity="0"/>
+        </svg>
+      </div>
+
+      <h1 class="pin-title">ادخلي الرقم السري</h1>
+      <p class="pin-subtitle">القلب مفتوح لمن يعرف سره</p>
+
+      <!-- PIN Display -->
+      <div class="pin-display" id="pinDisplay" aria-live="polite">
+        <span class="pin-dot" data-i="0"></span>
+        <span class="pin-dot" data-i="1"></span>
+        <span class="pin-dot" data-i="2"></span>
+        <span class="pin-dot" data-i="3"></span>
+        <span class="pin-dot" data-i="4"></span>
+        <span class="pin-dot" data-i="5"></span>
+        <span class="pin-dot" data-i="6"></span>
+      </div>
+      <p class="pin-error" id="pinError">الرقم غير صحيح</p>
+
+      <!-- Keypad -->
+      <div class="pin-keypad" id="pinKeypad">
+        <button class="pin-btn" data-key="1" type="button" aria-label="١">١</button>
+        <button class="pin-btn" data-key="2" type="button" aria-label="٢">٢</button>
+        <button class="pin-btn" data-key="3" type="button" aria-label="٣">٣</button>
+        <button class="pin-btn" data-key="4" type="button" aria-label="٤">٤</button>
+        <button class="pin-btn" data-key="5" type="button" aria-label="٥">٥</button>
+        <button class="pin-btn" data-key="6" type="button" aria-label="٦">٦</button>
+        <button class="pin-btn" data-key="7" type="button" aria-label="٧">٧</button>
+        <button class="pin-btn" data-key="8" type="button" aria-label="٨">٨</button>
+        <button class="pin-btn" data-key="9" type="button" aria-label="٩">٩</button>
+        <button class="pin-btn pin-action" data-action="clear" type="button">مسح</button>
+        <button class="pin-btn" data-key="0" type="button" aria-label="٠">٠</button>
+        <button class="pin-btn pin-action" data-action="back" type="button" aria-label="حذف">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12H8M4 12l4-4M4 12l4 4"/></svg>
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <!-- Success Overlay -->
+  <div class="pin-success-overlay" id="successOverlay">
+    <svg class="success-heart" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+    </svg>
+    <div class="success-text">أهلاً بكِ يا شودي</div>
+    <div class="success-sub">جاري فتح الأبواب...</div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="js/engine3d.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/core.js"></script>
+  <script>
+    (function() {
+      'use strict';
+
+      // Initialize 3D background
+      if (window.Engine3D) Engine3D.init();
+
+      let pin = '';
+      const CORRECT_PIN = '1093109';
+      const pinDisplay = document.getElementById('pinDisplay');
+      const pinError = document.getElementById('pinError');
+      const heartLock = document.getElementById('heartLock');
+      const heartPath = document.getElementById('heartPath');
+      const heartLockRect = document.getElementById('heartLockRect');
+      const heartLockCircle = document.getElementById('heartLockCircle');
+      const successOverlay = document.getElementById('successOverlay');
+
+      function updatePinUI() {
+        const dots = pinDisplay.querySelectorAll('.pin-dot');
+        dots.forEach((dot, i) => dot.classList.toggle('filled', i < pin.length));
+        pinError.classList.remove('show');
+      }
+
+      function shakeHeart() {
+        heartLock.classList.add('pin-shake');
+        setTimeout(() => heartLock.classList.remove('pin-shake'), 500);
+      }
+
+      async function unlockHeart() {
+        heartPath.style.transition = 'all 0.8s ease';
+        heartPath.style.transform = 'scale(1.15)';
+        heartPath.style.filter = 'drop-shadow(0 0 20px rgba(255,143,171,0.8))';
+        heartLockRect.style.transition = 'opacity 0.5s';
+        heartLockCircle.style.transition = 'opacity 0.5s';
+        heartLockRect.style.opacity = '1';
+        heartLockCircle.style.opacity = '1';
+
+        setTimeout(() => {
+          heartLockRect.style.opacity = '0';
+          heartLockCircle.style.opacity = '0';
+        }, 600);
+
+        // Validate and store session
+        const valid = await AuthSystem.validatePin(pin);
+        if (valid) {
+          successOverlay.classList.add('show');
+          setTimeout(() => {
+            const returnUrl = AuthSystem.getReturnUrl();
+            window.location.href = returnUrl;
+          }, 1800);
+        }
+      }
+
+      function handleKey(key) {
+        if (pin.length < 7) {
+          pin += key;
+          updatePinUI();
+          if (pin.length === 7) {
+            if (pin === CORRECT_PIN) {
+              unlockHeart();
+            } else {
+              pinError.classList.add('show');
+              shakeHeart();
+              pin = '';
+              setTimeout(updatePinUI, 300);
+            }
+          }
+        }
+      }
+
+      function handleAction(action) {
+        if (action === 'clear') {
+          pin = '';
+          updatePinUI();
+        } else if (action === 'back') {
+          pin = pin.slice(0, -1);
+          updatePinUI();
+        }
+      }
+
+      // Click handlers
+      document.querySelectorAll('.pin-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const key = btn.dataset.key;
+          const action = btn.dataset.action;
+          if (key !== undefined) handleKey(key);
+          else if (action) handleAction(action);
+        });
+      });
+
+      // Keyboard support
+      document.addEventListener('keydown', (e) => {
+        if (e.key >= '0' && e.key <= '9') {
+          e.preventDefault();
+          handleKey(e.key);
+        } else if (e.key === 'Backspace') {
+          e.preventDefault();
+          handleAction('back');
+        } else if (e.key === 'Escape') {
+          handleAction('clear');
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#fff0f5">
+  <title>بالونات الحب — شودي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/core.css">
+  <style>
+    .page-wrapper {
+      position: relative;
+      z-index: 10;
+      min-height: 100vh;
+      padding: var(--space-xl) var(--space-md) calc(var(--space-xl) + 80px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-lg);
+    }
+
+    /* Balloon Sky */
+    .balloons-sky {
+      position: relative;
+      width: 100%;
+      max-width: 800px;
+      height: clamp(350px, 50vh, 500px);
+      border: 1px solid rgba(255, 143, 171, 0.25);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      background: linear-gradient(180deg, rgba(255, 220, 230, 0.5), rgba(255, 240, 245, 0.3));
+      box-shadow: 0 0 20px rgba(255, 0, 110, 0.1);
+    }
+
+    .balloon {
+      position: absolute;
+      cursor: pointer;
+      transition: transform var(--duration-fast);
+      user-select: none;
+      touch-action: manipulation;
+      min-height: 44px;
+      min-width: 44px;
+    }
+
+    .balloon:hover {
+      transform: scale(1.1);
+    }
+
+    .balloon-body {
+      width: clamp(45px, 8vw, 60px);
+      height: clamp(55px, 9vw, 70px);
+      border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+      position: relative;
+      box-shadow: inset -5px -5px 10px rgba(0, 0, 0, 0.1), 0 5px 15px rgba(0, 0, 0, 0.15);
+    }
+
+    .balloon-body::before {
+      content: '';
+      position: absolute;
+      top: 15%;
+      left: 20%;
+      width: 20px;
+      height: 12px;
+      background: rgba(255, 255, 255, 0.35);
+      border-radius: 50%;
+      transform: rotate(-20deg);
+    }
+
+    .balloon-string {
+      width: 2px;
+      height: 60px;
+      background: rgba(74, 14, 46, 0.35);
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .balloon-string::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 8px;
+      height: 8px;
+      background: inherit;
+      border-radius: 50%;
+    }
+
+    @keyframes balloonFloat {
+      0%, 100% { transform: translateY(0) rotate(-2deg); }
+      25% { transform: translateY(-20px) rotate(2deg); }
+      50% { transform: translateY(-10px) rotate(-1deg); }
+      75% { transform: translateY(-30px) rotate(1deg); }
+    }
+
+    /* Balloon Pop */
+    .balloon.pop {
+      animation: balloonPop 0.4s ease-out forwards !important;
+    }
+
+    @keyframes balloonPop {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.3); }
+      100% { transform: scale(0); opacity: 0; }
+    }
+
+    /* Pop Particles */
+    .pop-particle {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      pointer-events: none;
+      animation: popParticle 0.6s ease-out forwards;
+    }
+
+    @keyframes popParticle {
+      0% { transform: translate(0, 0) scale(1); opacity: 1; }
+      100% { transform: translate(var(--tx), var(--ty)) scale(0); opacity: 0; }
+    }
+
+    /* Balloon Message */
+    .balloon-message {
+      position: absolute;
+      background: rgba(255, 255, 255, 0.55);
+      border: 1px solid rgba(255, 143, 171, 0.35);
+      border-radius: var(--radius-md);
+      padding: 8px 15px;
+      font-size: var(--text-sm);
+      color: #4a0e2e;
+      white-space: nowrap;
+      pointer-events: none;
+      animation: messageFloat 3s ease-out forwards;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    @keyframes messageFloat {
+      0% { opacity: 0; transform: translateY(10px) scale(0.8); }
+      20% { opacity: 1; transform: translateY(0) scale(1); }
+      80% { opacity: 1; }
+      100% { opacity: 0; transform: translateY(-50px) scale(0.9); }
+    }
+
+    /* Name Stars */
+    .name-stars {
+      display: flex;
+      gap: clamp(16px, 4vw, 30px);
+      margin: var(--space-md) 0;
+    }
+
+    .star-letter {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 8vw, 4rem);
+      font-weight: 700;
+      color: #ff006e;
+      text-shadow: 0 0 40px rgba(255, 0, 110, 0.35);
+      animation: starTwinkle 2s ease-in-out infinite;
+      cursor: pointer;
+      transition: all var(--duration-fast);
+      user-select: none;
+      min-height: 44px;
+      min-width: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .star-letter:nth-child(2) { animation-delay: 0.3s; }
+    .star-letter:nth-child(3) { animation-delay: 0.6s; }
+    .star-letter:nth-child(4) { animation-delay: 0.9s; }
+
+    .star-letter:hover {
+      transform: scale(1.3);
+      text-shadow: 0 0 40px rgba(255, 0, 110, 0.8), 0 0 80px rgba(157, 78, 221, 0.5);
+    }
+
+    @keyframes starTwinkle {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.7; transform: scale(1.1); }
+    }
+
+    /* Balloon Counter */
+    .balloon-counter {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      background: rgba(255, 143, 171, 0.1);
+      border: 1px solid rgba(255, 143, 171, 0.2);
+      border-radius: var(--radius-lg);
+      padding: var(--space-md) var(--space-lg);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    .counter-icon {
+      width: 36px;
+      height: 44px;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .counter-icon::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 24px;
+      height: 30px;
+      background: linear-gradient(135deg, #ff006e, #9d4edd);
+      border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+      box-shadow: 0 0 10px rgba(255, 0, 110, 0.35);
+    }
+
+    .counter-icon::after {
+      content: '';
+      position: absolute;
+      bottom: 2px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 2px;
+      height: 14px;
+      background: rgba(255, 143, 171, 0.6);
+    }
+
+    .counter-info {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .counter-label {
+      font-size: var(--text-xs);
+      color: #6b2d4a;
+    }
+
+    .counter-value {
+      font-family: var(--font-display);
+      font-size: var(--text-xl);
+      font-weight: 800;
+      color: #ff006e;
+      text-shadow: 0 0 20px rgba(255, 0, 110, 0.25);
+    }
+
+    /* Star Burst Particles */
+    .star-burst {
+      position: fixed;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #ff8fab;
+      box-shadow: 0 0 8px #ff006e, 0 0 16px #9d4edd;
+      pointer-events: none;
+      z-index: 1000;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .balloons-sky {
+        height: clamp(300px, 45vh, 350px);
+      }
+    }
+  </style>
+</head>
+<body data-page="balloons" data-palette="lilac">
+  <div id="bg3d" aria-hidden="true"></div>
+
+  <nav class="cinematic-nav" aria-label="التنقل الرئيسي">
+    <a href="index.html" class="nav-link" aria-label="الرئيسية"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span>الرئيسية</span></a>
+    <a href="countdown.html" class="nav-link" aria-label="العد التنازلي"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>العد</span></a>
+    <a href="hero.html" class="nav-link" aria-label="ملكتي"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span>ملكتي</span></a>
+    <a href="lily.html" class="nav-link" aria-label="اليلك"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C10 4 6 7 6 11c0 3.5 2.5 6 6 9 3.5-3 6-5.5 6-9 0-4-4-7-6-9z"/></svg><span>اليلك</span></a>
+    <a href="gallery.html" class="nav-link" aria-label="الذكريات"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg><span>الذكريات</span></a>
+    <a href="music.html" class="nav-link" aria-label="الموسيقى"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg><span>الموسيقى</span></a>
+  </nav>
+
+  <main class="page-wrapper">
+    <h1 class="display-title display-title--1 text-gradient-rose reveal">اضغط على البالونات!</h1>
+
+    <!-- Balloon Sky -->
+    <div class="balloons-sky reveal reveal-delay-1" id="balloonsSky" aria-label="سماء البالونات، اضغط على البالونات لاطلاقها">
+      <!-- Balloons generated dynamically -->
+    </div>
+
+    <!-- Name in Glowing Letters -->
+    <div class="name-stars reveal reveal-delay-2" id="nameStars">
+      <div class="star-letter" data-letter="ش" aria-label="حرف الشين">ش</div>
+      <div class="star-letter" data-letter="و" aria-label="حرف الواو">و</div>
+      <div class="star-letter" data-letter="د" aria-label="حرف الدال">د</div>
+      <div class="star-letter" data-letter="ي" aria-label="حرف الياء">ي</div>
+    </div>
+
+    <!-- Pop Counter -->
+    <div class="balloon-counter reveal reveal-delay-3">
+      <div class="counter-icon" aria-hidden="true"></div>
+      <div class="counter-info">
+        <span class="counter-label">بالونات منفجرة</span>
+        <span class="counter-value" id="balloonCount">0</span>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="js/engine3d.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/core.js"></script>
+  <script>
+    (function() {
+      'use strict';
+      if (window.Engine3D) Engine3D.init();
+
+      /* ---- Balloon Settings ---- */
+      const BALLOON_COLORS = [
+        '#c4b5d4', '#d8d0e3', '#c49aa6', '#a08fb8',
+        '#b8a9c9', '#c9c0d1', '#7a6394', '#5a3d6e'
+      ];
+
+      const BALLOON_MESSAGES = [
+        'احبكِ',
+        'انتِ ملكتي',
+        'شودي',
+        'كل يوم معكِ عيد',
+        'قلبي لكِ',
+        'اجمل انسانة',
+        'سعادتي بكِ',
+        'الى الابد',
+        'نور عيني',
+        'حبي لكِ لا ينتهي'
+      ];
+
+      let poppedCount = 0;
+
+      /* ---- Init ---- */
+      document.addEventListener('DOMContentLoaded', () => {
+        initBalloons();
+        initNameStars();
+        updateCounterDisplay();
+      });
+
+      /* ---- Create Balloons ---- */
+      function initBalloons() {
+        const sky = document.getElementById('balloonsSky');
+        if (!sky) return;
+
+        const balloonCount = 12;
+        for (let i = 0; i < balloonCount; i++) {
+          createBalloon(sky, i);
+        }
+
+        // Replenish balloons periodically
+        setInterval(() => {
+          const currentBalloons = sky.querySelectorAll('.balloon:not(.pop)');
+          if (currentBalloons.length < 6) {
+            createBalloon(sky, Date.now());
+          }
+        }, 3000);
+      }
+
+      function createBalloon(sky, index) {
+        const balloon = document.createElement('div');
+        balloon.className = 'balloon';
+        balloon.setAttribute('role', 'button');
+        balloon.setAttribute('aria-label', 'بالون، اضغط لاطلاقه');
+
+        const color = BALLOON_COLORS[Math.floor(Math.random() * BALLOON_COLORS.length)];
+        const left = 5 + Math.random() * 85;
+        const delay = Math.random() * 5;
+        const duration = 6 + Math.random() * 4;
+
+        balloon.style.cssText = `
+          left: ${left}%;
+          bottom: -100px;
+          animation-delay: ${delay}s;
+          animation-duration: ${duration}s;
+        `;
+
+        balloon.innerHTML = `
+          <div class="balloon-body" style="background: ${color};"></div>
+          <div class="balloon-string"></div>
+        `;
+
+        const floatUp = animateBalloonUp(balloon, duration);
+
+        balloon.addEventListener('click', (e) => {
+          e.stopPropagation();
+          popBalloon(balloon, color);
+          cancelAnimationFrame(floatUp);
+        });
+
+        sky.appendChild(balloon);
+      }
+
+      function animateBalloonUp(balloon, duration) {
+        let start = null;
+        const sky = document.getElementById('balloonsSky');
+        if (!sky) return;
+
+        const skyHeight = sky.offsetHeight;
+
+        function step(timestamp) {
+          if (!start) start = timestamp;
+          const progress = (timestamp - start) / (duration * 1000);
+
+          if (progress < 1) {
+            const y = -100 + (skyHeight + 200) * progress;
+            const wobble = Math.sin(progress * Math.PI * 4) * 20;
+
+            if (!balloon.classList.contains('pop')) {
+              balloon.style.bottom = y + 'px';
+              balloon.style.transform = `translateX(${wobble}px)`;
+            }
+
+            return requestAnimationFrame(step);
+          } else {
+            balloon.remove();
+          }
+        }
+
+        return requestAnimationFrame(step);
+      }
+
+      /* ---- Pop Balloon ---- */
+      function popBalloon(balloon, color) {
+        if (balloon.classList.contains('pop')) return;
+
+        balloon.classList.add('pop');
+        poppedCount++;
+        updateCounterDisplay();
+
+        const rect = balloon.getBoundingClientRect();
+        const sky = document.getElementById('balloonsSky');
+        if (!sky) return;
+
+        const skyRect = sky.getBoundingClientRect();
+
+        // Pop particles
+        for (let i = 0; i < 12; i++) {
+          const particle = document.createElement('div');
+          particle.className = 'pop-particle';
+
+          const angle = (Math.PI * 2 * i) / 12;
+          const distance = 30 + Math.random() * 50;
+
+          particle.style.cssText = `
+            left: ${rect.left - skyRect.left + rect.width / 2}px;
+            top: ${rect.top - skyRect.top + rect.height / 2}px;
+            background: ${color};
+            --tx: ${Math.cos(angle) * distance}px;
+            --ty: ${Math.sin(angle) * distance}px;
+          `;
+
+          sky.appendChild(particle);
+          setTimeout(() => particle.remove(), 600);
+        }
+
+        // Message
+        const message = BALLOON_MESSAGES[Math.floor(Math.random() * BALLOON_MESSAGES.length)];
+        showBalloonMessage(rect.left - skyRect.left + rect.width / 2, rect.top - skyRect.top, message);
+
+        // Remove after pop
+        setTimeout(() => balloon.remove(), 400);
+      }
+
+      /* ---- Balloon Message ---- */
+      function showBalloonMessage(x, y, text) {
+        const sky = document.getElementById('balloonsSky');
+        if (!sky) return;
+
+        const message = document.createElement('div');
+        message.className = 'balloon-message';
+        message.textContent = text;
+        message.style.left = x + 'px';
+        message.style.top = y + 'px';
+        message.style.transform = 'translateX(-50%)';
+
+        sky.appendChild(message);
+        setTimeout(() => message.remove(), 3000);
+      }
+
+      /* ---- Update Counter ---- */
+      function updateCounterDisplay() {
+        const counter = document.getElementById('balloonCount');
+        if (!counter) return;
+
+        const current = parseInt(counter.textContent.replace(/,/g, '')) || 0;
+        Core.animateNumber(counter, current, poppedCount, 300);
+      }
+
+      /* ---- Name Stars ---- */
+      function initNameStars() {
+        const letters = document.querySelectorAll('.star-letter');
+
+        letters.forEach((letter) => {
+          letter.addEventListener('click', () => {
+            letter.style.textShadow = '0 0 60px rgba(255,0,110,0.9), 0 0 100px rgba(157,78,221,0.7)';
+
+            setTimeout(() => {
+              letter.style.textShadow = '';
+            }, 1000);
+
+            createStarBurst(letter);
+          });
+        });
+      }
+
+      function createStarBurst(element) {
+        const rect = element.getBoundingClientRect();
+
+        for (let i = 0; i < 8; i++) {
+          const star = document.createElement('div');
+          star.className = 'star-burst';
+          star.style.cssText = `
+            left: ${rect.left + rect.width / 2}px;
+            top: ${rect.top + rect.height / 2}px;
+          `;
+
+          document.body.appendChild(star);
+
+          const angle = (Math.PI * 2 * i) / 8;
+          const velocity = 60;
+          let x = 0, y = 0;
+          let opacity = 1;
+
+          function animate() {
+            x += Math.cos(angle) * velocity * 0.016;
+            y += Math.sin(angle) * velocity * 0.016 - 20 * 0.016;
+            opacity -= 0.02;
+
+            star.style.transform = `translate(${x}px, ${y}px)`;
+            star.style.opacity = opacity;
+
+            if (opacity > 0) {
+              requestAnimationFrame(animate);
+            } else {
+              star.remove();
+            }
+          }
+
+          requestAnimationFrame(animate);
+        }
+      }
+    })();
+  </script>
+</body>
+</html>

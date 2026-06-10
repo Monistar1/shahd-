@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#ffe4ec">
+  <title>هديتي لكِ — شودي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/core.css">
+  <style>
+    /* ---- Gift Page ---- */
+    .page-wrapper {
+      position: relative;
+      z-index: 10;
+      min-height: 100vh;
+      padding: var(--space-xl) var(--space-md) calc(var(--space-xl) + 80px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-xl);
+    }
+
+    /* ---- Gift Box ---- */
+    .gift-box-container {
+      position: relative;
+      width: clamp(200px, 60vw, 250px);
+      height: clamp(200px, 60vw, 250px);
+      cursor: pointer;
+      perspective: 1000px;
+      user-select: none;
+      touch-action: manipulation;
+    }
+
+    .gift-box {
+      position: relative;
+      width: 200px;
+      height: 200px;
+      margin: 25px auto;
+      transform-style: preserve-3d;
+      animation: giftShake 3s ease-in-out infinite;
+      transition: transform var(--duration-fast);
+    }
+
+    .gift-box:hover {
+      transform: scale(1.05);
+    }
+
+    @keyframes giftShake {
+      0%, 100% { transform: rotate(0deg); }
+      5% { transform: rotate(-3deg); }
+      10% { transform: rotate(3deg); }
+      15% { transform: rotate(-2deg); }
+      20% { transform: rotate(2deg); }
+      25% { transform: rotate(0deg); }
+    }
+
+    .box-body {
+      position: absolute;
+      bottom: 0;
+      width: 100%;
+      height: 140px;
+      background: linear-gradient(135deg, #9d4edd, #7b2cbf);
+      border-radius: 5px;
+      box-shadow: 0 10px 30px rgba(157, 78, 221, 0.35);
+    }
+
+    .box-pattern {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background:
+        repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(255,255,255,0.08) 10px, rgba(255,255,255,0.08) 20px),
+        repeating-linear-gradient(-45deg, transparent, transparent 10px, rgba(255,255,255,0.05) 10px, rgba(255,255,255,0.05) 20px);
+      border-radius: 5px;
+    }
+
+    .box-lid {
+      position: absolute;
+      top: 0;
+      width: 220px;
+      height: 70px;
+      left: -10px;
+      background: linear-gradient(135deg, #c77dff, #9d4edd);
+      border-radius: 5px 5px 3px 3px;
+      transform-origin: bottom;
+      transition: transform 0.6s ease;
+      box-shadow: 0 5px 20px rgba(157, 78, 221, 0.3);
+      z-index: 10;
+    }
+
+    .box-lid.open {
+      transform: rotateX(-110deg);
+    }
+
+    .lid-bow {
+      position: absolute;
+      top: -20px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60px;
+      height: 40px;
+    }
+
+    .bow-loop {
+      position: absolute;
+      width: 30px;
+      height: 40px;
+      border: 4px solid #ff8fab;
+      border-radius: 50% 50% 0 50%;
+      top: 0;
+    }
+
+    .bow-loop.left {
+      left: 0;
+      transform: rotate(-30deg);
+      border-radius: 50% 50% 50% 0;
+    }
+
+    .bow-loop.right {
+      right: 0;
+      transform: rotate(30deg);
+    }
+
+    .bow-knot {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 15px;
+      height: 15px;
+      background: #ff8fab;
+      border-radius: 50%;
+      box-shadow: 0 0 10px rgba(255, 143, 171, 0.6);
+    }
+
+    .box-ribbon {
+      position: absolute;
+      background: linear-gradient(90deg, #ff8fab, #ff006e);
+      z-index: 5;
+    }
+
+    .box-ribbon.vertical {
+      width: 20px;
+      height: 100%;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .box-ribbon.horizontal {
+      width: 100%;
+      height: 20px;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+    /* ---- Shake Indicator ---- */
+    .gift-shake {
+      position: absolute;
+      top: -30px;
+      right: -20px;
+      width: 28px;
+      height: 28px;
+      opacity: 0;
+      transition: opacity var(--duration-fast);
+    }
+
+    .gift-shake::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border: 2px solid #ff8fab;
+      border-radius: 50% 50% 50% 0;
+      transform: rotate(-45deg);
+      box-shadow: 0 0 8px rgba(255, 143, 171, 0.4);
+    }
+
+    .gift-shake::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 4px;
+      height: 8px;
+      background: #ff8fab;
+      border-radius: 2px;
+    }
+
+    .gift-box-container:hover .gift-shake {
+      opacity: 1;
+      animation: bellRing 2s ease-in-out infinite;
+    }
+
+    @keyframes bellRing {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(20deg); }
+      75% { transform: rotate(-20deg); }
+    }
+
+    /* ---- Instructions ---- */
+    .gift-instructions {
+      text-align: center;
+      transition: opacity var(--duration-base);
+    }
+
+    .gift-instructions.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .instruction-text {
+      font-size: var(--text-sm);
+      color: #6b3a52;
+      margin-bottom: 4px;
+    }
+
+    .instruction-text.sub {
+      font-size: var(--text-xs);
+      color: #8a5a72;
+      margin-top: 4px;
+      opacity: 0.8;
+    }
+
+    /* ---- Gift Content ---- */
+    .gift-content {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-xl);
+      animation: fadeInUp 1s ease-out;
+    }
+
+    .gift-content.show {
+      display: flex;
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ---- Letter ---- */
+    .gift-letter {
+      max-width: 500px;
+      width: 100%;
+      perspective: 1000px;
+    }
+
+    .letter-paper {
+      background: linear-gradient(135deg, #FFF8DC, #FFEFD5);
+      border-radius: var(--radius-lg);
+      padding: clamp(25px, 5vw, 40px);
+      position: relative;
+      box-shadow: 0 10px 40px rgba(157, 78, 221, 0.2);
+      transform-origin: top;
+      animation: letterUnfold 1s ease-out 0.5s both;
+    }
+
+    @keyframes letterUnfold {
+      from { transform: rotateX(-90deg); opacity: 0; }
+      to { transform: rotateX(0deg); opacity: 1; }
+    }
+
+    .letter-fold {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 0;
+      height: 0;
+      border-style: solid;
+      border-width: 0 60px 60px 0;
+      border-color: transparent rgba(196, 181, 212, 0.3) transparent transparent;
+      border-radius: 0 var(--radius-md) 0 0;
+    }
+
+    .letter-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.4rem, 4vw, 1.8rem);
+      color: #7b2cbf;
+      text-align: center;
+      margin-bottom: var(--space-md);
+      border-bottom: 2px solid rgba(157, 78, 221, 0.25);
+      padding-bottom: var(--space-sm);
+    }
+
+    .letter-body {
+      font-family: var(--font-body);
+      font-size: var(--text-base);
+      color: #4a0e2e;
+      line-height: 2.2;
+      text-align: center;
+    }
+
+    .letter-signature {
+      font-family: var(--font-body);
+      font-size: var(--text-base);
+      color: #7b2cbf;
+      text-align: left;
+      margin-top: var(--space-md);
+      font-style: italic;
+    }
+
+    .letter-date {
+      font-size: var(--text-xs);
+      color: #8a5a72;
+      text-align: center;
+      margin-top: var(--space-sm);
+    }
+
+    /* ---- Secret Photo ---- */
+    .secret-photo {
+      position: relative;
+      width: clamp(220px, 60vw, 280px);
+      height: clamp(220px, 60vw, 280px);
+      animation: photoReveal 1s ease-out 1.5s both;
+    }
+
+    @keyframes photoReveal {
+      from { transform: scale(0) rotate(-10deg); opacity: 0; }
+      to { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+
+    .photo-frame {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #9d4edd, #7b2cbf);
+      border-radius: var(--radius-lg);
+      padding: 15px;
+      position: relative;
+      box-shadow: 0 15px 40px rgba(157, 78, 221, 0.35);
+    }
+
+    .photo-placeholder {
+      width: 100%;
+      height: 100%;
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: var(--radius-md);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #ffe4ec;
+      font-size: var(--text-base);
+      gap: var(--space-sm);
+    }
+
+    .photo-sub {
+      font-size: var(--text-xs);
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    .photo-glow {
+      position: absolute;
+      top: -10px;
+      left: -10px;
+      right: -10px;
+      bottom: -10px;
+      background: radial-gradient(circle, rgba(157, 78, 221, 0.25), transparent);
+      border-radius: calc(var(--radius-lg) + 5px);
+      z-index: -1;
+      animation: glowPulse 3s ease-in-out infinite;
+    }
+
+    @keyframes glowPulse {
+      0%, 100% { opacity: 0.5; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.05); }
+    }
+
+    /* ---- Confetti ---- */
+    .gift-confetti {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 100;
+    }
+
+    /* ---- Responsive ---- */
+    @media (max-width: 768px) {
+      .gift-box {
+        transform: scale(0.8);
+      }
+
+      .letter-paper {
+        padding: 25px;
+      }
+    }
+  </style>
+</head>
+<body data-page="gift" data-palette="rose">
+  <div id="bg3d" aria-hidden="true"></div>
+
+  <nav class="cinematic-nav" aria-label="التنقل الرئيسي">
+    <a href="index.html" class="nav-link" aria-label="الرئيسية"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span>الرئيسية</span></a>
+    <a href="countdown.html" class="nav-link" aria-label="العد التنازلي"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>العد</span></a>
+    <a href="hero.html" class="nav-link" aria-label="ملكتي"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span>ملكتي</span></a>
+    <a href="lily.html" class="nav-link" aria-label="اليلك"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C10 4 6 7 6 11c0 3.5 2.5 6 6 9 3.5-3 6-5.5 6-9 0-4-4-7-6-9z"/></svg><span>اليلك</span></a>
+    <a href="gallery.html" class="nav-link" aria-label="الذكريات"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg><span>الذكريات</span></a>
+    <a href="music.html" class="nav-link" aria-label="الموسيقى"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg><span>الموسيقى</span></a>
+  </nav>
+
+  <main class="page-wrapper">
+    <h1 class="display-title display-title--1 text-gradient-purple reveal">هدية خاصة</h1>
+
+    <!-- Gift Box -->
+    <div class="gift-box-container glass-card reveal reveal-delay-1" id="giftBoxContainer" role="button" tabindex="0" aria-label="صندوق الهدية، اضغط لفتحه">
+      <div class="gift-box" id="giftBox">
+        <div class="box-body">
+          <div class="box-pattern"></div>
+        </div>
+        <div class="box-lid" id="boxLid">
+          <div class="lid-bow">
+            <div class="bow-loop left"></div>
+            <div class="bow-loop right"></div>
+            <div class="bow-knot"></div>
+          </div>
+        </div>
+        <div class="box-ribbon vertical"></div>
+        <div class="box-ribbon horizontal"></div>
+      </div>
+      <div class="gift-shake" id="giftShake" aria-hidden="true"></div>
+    </div>
+
+    <!-- Instructions -->
+    <div class="gift-instructions glass-card reveal reveal-delay-2" id="giftInstructions">
+      <p class="instruction-text">اضغط على الصندوق لفتح الهدية!</p>
+      <p class="instruction-text sub">الصندوق يهتز بشوق</p>
+    </div>
+
+    <!-- Gift Content -->
+    <div class="gift-content" id="giftContent">
+      <!-- Letter -->
+      <div class="gift-letter" id="giftLetter">
+        <div class="letter-paper">
+          <div class="letter-fold"></div>
+          <div class="letter-text">
+            <h2 class="letter-title">إلى شودي الحبيبة</h2>
+            <p class="letter-body">
+              في هذا اليوم المميز، أهديكِ كل حبي وكل شعوري.<br>
+              أنتِ أجمل هدية منحتني إياها الحياة،<br>
+              وكل يوم معكِ هو عيد بحد ذاته.<br><br>
+              أعدكِ أن أكون دائماً بجانبكِ،<br>
+              في الفرح والحزن، في السراء والضراء.<br><br>
+              أحبكِ أكثر مما تتخيلين
+            </p>
+            <div class="letter-signature">
+              — من قلب يدق باسمكِ
+            </div>
+            <div class="letter-date" id="letterDate"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Secret Photo -->
+      <div class="secret-photo" id="secretPhoto">
+        <div class="photo-frame">
+          <div class="photo-placeholder">
+            <span>صورة سرية</span>
+            <span class="photo-sub">(ضع صورتكما هنا)</span>
+          </div>
+          <div class="photo-glow"></div>
+        </div>
+      </div>
+
+      <!-- Confetti -->
+      <div class="gift-confetti" id="giftConfetti" aria-hidden="true"></div>
+    </div>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="js/engine3d.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/core.js"></script>
+  <script>
+    (function() {
+      'use strict';
+      if (window.Engine3D) Engine3D.init();
+
+      /* ---- Init ---- */
+      document.addEventListener('DOMContentLoaded', () => {
+        initGiftBox();
+      });
+
+      /* ---- Gift Box ---- */
+      function initGiftBox() {
+        const container = document.getElementById('giftBoxContainer');
+        const box = document.getElementById('giftBox');
+        const lid = document.getElementById('boxLid');
+        const instructions = document.getElementById('giftInstructions');
+        const content = document.getElementById('giftContent');
+        const letterDate = document.getElementById('letterDate');
+
+        // Set date
+        const today = new Date();
+        letterDate.textContent = today.toLocaleDateString('ar-SA', {
+          year: 'numeric',
+          month: 'long',
+          day: 'numeric'
+        });
+
+        function openGift() {
+          if (content.classList.contains('show')) return;
+
+          // Open lid
+          lid.classList.add('open');
+
+          // Hide instructions
+          instructions.classList.add('hidden');
+
+          // Stop shaking
+          box.style.animation = 'none';
+
+          // Confetti
+          createGiftConfetti();
+
+          // Show content
+          setTimeout(() => {
+            content.classList.add('show');
+          }, 600);
+
+          // Sound (optional)
+          playGiftSound();
+        }
+
+        container.addEventListener('click', openGift);
+        container.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openGift();
+          }
+        });
+      }
+
+      /* ---- Confetti ---- */
+      function createGiftConfetti() {
+        const container = document.getElementById('giftConfetti');
+        const colors = ['#c4b5d4', '#d8d0e3', '#c9c0d1', '#c49aa6', '#9d4edd', '#ff8fab'];
+        const shapes = ['circle', 'square', 'diamond'];
+
+        for (let i = 0; i < 150; i++) {
+          setTimeout(() => {
+            const confetti = document.createElement('div');
+            const color = colors[Math.floor(Math.random() * colors.length)];
+            const shape = shapes[Math.floor(Math.random() * shapes.length)];
+
+            let borderRadius = '0';
+            if (shape === 'circle') {
+              borderRadius = '50%';
+            } else if (shape === 'diamond') {
+              borderRadius = '2px';
+            } else {
+              borderRadius = '3px';
+            }
+
+            confetti.style.cssText = `
+              position: absolute;
+              left: ${50 + (Math.random() - 0.5) * 60}%;
+              top: 40%;
+              width: ${8 + Math.random() * 10}px;
+              height: ${8 + Math.random() * 10}px;
+              background: ${color};
+              border-radius: ${borderRadius};
+              pointer-events: none;
+              z-index: 100;
+              box-shadow: 0 0 10px ${color};
+            `;
+
+            container.appendChild(confetti);
+
+            // Explosion movement
+            const angle = Math.random() * Math.PI * 2;
+            const velocity = 5 + Math.random() * 10;
+            let x = 0, y = 0;
+            let vx = Math.cos(angle) * velocity;
+            let vy = Math.sin(angle) * velocity - 15;
+            let gravity = 0.4;
+            let rotation = 0;
+            let opacity = 1;
+
+            function animate() {
+              x += vx;
+              y += vy;
+              vy += gravity;
+              vx *= 0.98;
+              rotation += 5;
+              opacity -= 0.008;
+
+              confetti.style.transform = `translate(${x}px, ${y}px) rotate(${rotation}deg)`;
+              confetti.style.opacity = opacity;
+
+              if (opacity > 0 && y < window.innerHeight) {
+                requestAnimationFrame(animate);
+              } else {
+                confetti.remove();
+              }
+            }
+
+            requestAnimationFrame(animate);
+          }, i * 10);
+        }
+      }
+
+      /* ---- Gift Sound (optional) ---- */
+      function playGiftSound() {
+        // Placeholder for optional sound effect
+        // const audio = new Audio('path/to/sound.mp3');
+        // audio.play().catch(e => console.log('Audio blocked:', e));
+      }
+    })();
+  </script>
+</body>
+</html>

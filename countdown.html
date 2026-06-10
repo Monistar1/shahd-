@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="العد التنازلي لعيد ميلاد شودي">
+  <meta name="theme-color" content="#ff8fab">
+  <title>العد التنازلي — شودي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/core.css">
+  <style>
+    .hourglass-wrap {
+      position: relative;
+      width: 100px;
+      height: 140px;
+      margin: var(--space-sm) 0;
+    }
+
+    .hourglass-outer {
+      position: absolute;
+      inset: 0;
+      border: 2px solid rgba(255, 143, 171, 0.35);
+      border-radius: 50px 50px 8px 8px;
+      clip-path: polygon(0 0, 100% 0, 50% 50%, 100% 100%, 0 100%, 50% 50%);
+      background: rgba(255, 143, 171, 0.03);
+      box-shadow: 0 0 16px rgba(255, 143, 171, 0.3);
+    }
+
+    .hourglass-glass {
+      position: absolute;
+      top: 2px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 136px;
+      border: 1px solid rgba(255, 143, 171, 0.18);
+      border-radius: 40px 40px 4px 4px;
+      clip-path: polygon(0 0, 100% 0, 55% 50%, 100% 100%, 0 100%, 45% 50%);
+      background: rgba(255, 143, 171, 0.02);
+      overflow: hidden;
+    }
+
+    .hourglass-sand-top {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 70px;
+      height: 80%;
+      background: linear-gradient(180deg, #ff8fab, #9d4edd);
+      clip-path: polygon(0 0, 100% 0, 60% 100%, 40% 100%);
+      transition: height 1s linear;
+      opacity: 0.85;
+    }
+
+    .hourglass-sand-bottom {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 70px;
+      height: 20%;
+      background: linear-gradient(180deg, #9d4edd, #ff8fab);
+      clip-path: polygon(40% 0, 60% 0, 100% 100%, 0 100%);
+      transition: height 1s linear;
+      opacity: 0.85;
+    }
+
+    .hourglass-stream {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 2px;
+      height: 25px;
+      background: linear-gradient(180deg, #ff8fab, #c8b6ff);
+      opacity: 0.6;
+      animation: sandStream 0.8s linear infinite;
+    }
+
+    @keyframes sandStream {
+      0% { opacity: 0.3; height: 20px; }
+      50% { opacity: 1; height: 30px; }
+      100% { opacity: 0.3; height: 20px; }
+    }
+
+    .hourglass-glow {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 120px;
+      height: 160px;
+      background: radial-gradient(ellipse, rgba(255, 143, 171, 0.2), transparent 70%);
+      border-radius: 50%;
+      animation: pulseGlow 3s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 0.4; transform: translate(-50%, -50%) scale(1); }
+      50% { opacity: 0.7; transform: translate(-50%, -50%) scale(1.1); }
+    }
+
+    .hourglass-top-cap,
+    .hourglass-bottom-cap {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 90px;
+      height: 6px;
+      background: linear-gradient(90deg, transparent, rgba(255, 143, 171, 0.5), transparent);
+      border-radius: 3px;
+    }
+
+    .hourglass-top-cap { top: -3px; }
+    .hourglass-bottom-cap { bottom: -3px; }
+
+    .message-icon {
+      width: 32px;
+      height: 32px;
+      margin: 0 auto var(--space-sm);
+      position: relative;
+      animation: bounce 2s ease-in-out infinite;
+    }
+
+    .message-icon::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border: 2px solid #ff006e;
+      border-radius: var(--radius-md);
+      transform: rotate(45deg);
+      opacity: 0.6;
+    }
+
+    .message-icon::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 8px;
+      height: 8px;
+      background: #ff006e;
+      border-radius: 50%;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .thought-icon {
+      width: 40px;
+      height: 40px;
+      position: relative;
+      flex-shrink: 0;
+      animation: think 3s ease-in-out infinite;
+    }
+
+    .thought-icon::before {
+      content: '';
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      border: 2px solid rgba(74, 14, 46, 0.4);
+      border-radius: 50%;
+      top: 4px;
+      right: 4px;
+    }
+
+    .thought-icon::after {
+      content: '';
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      border: 2px solid rgba(74, 14, 46, 0.4);
+      border-radius: 50%;
+      bottom: 2px;
+      left: 2px;
+    }
+
+    @keyframes think {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.15); }
+    }
+
+    .wish-item {
+      background: rgba(255, 143, 171, 0.1);
+      border-radius: var(--radius-md);
+      padding: var(--space-sm) var(--space-md);
+      margin-bottom: var(--space-sm);
+      font-size: var(--text-base);
+      color: #4a0e2e;
+      border-right: 3px solid #ff006e;
+      animation: slideIn 0.4s ease-out;
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .wish-item::before {
+      content: '';
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      background: #ff006e;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateX(20px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    .chat-message {
+      background: rgba(255, 143, 171, 0.1) !important;
+      border-radius: var(--radius-md) var(--radius-md) var(--radius-md) 4px !important;
+      margin-bottom: 8px !important;
+      padding: var(--space-sm) var(--space-md) !important;
+      border-right: 3px solid #ff006e !important;
+      animation: slideInRight 0.3s ease-out;
+    }
+
+    .message-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .message-time {
+      font-size: var(--text-xs);
+      color: rgba(74, 14, 46, 0.5);
+      white-space: nowrap;
+    }
+
+    @keyframes slideInRight {
+      from { opacity: 0; transform: translateX(20px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    @media (max-width: 768px) {
+      .counters-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .hourglass-wrap {
+        transform: scale(0.85);
+      }
+    }
+  </style>
+</head>
+<body data-page="countdown" data-palette="rose">
+
+  <div id="bg3d" aria-hidden="true"></div>
+
+  <!-- Cinematic Navigation -->
+  <nav class="cinematic-nav" aria-label="التنقل الرئيسي">
+    <a href="index.html" class="nav-link" aria-label="الرئيسية">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      <span>الرئيسية</span>
+    </a>
+    <a href="countdown.html" class="nav-link active" aria-label="العد التنازلي">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      <span>العد</span>
+    </a>
+    <a href="hero.html" class="nav-link" aria-label="ملكتي">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+      <span>ملكتي</span>
+    </a>
+    <a href="lily.html" class="nav-link" aria-label="اليلك">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C10 4 6 7 6 11c0 3.5 2.5 6 6 9 3.5-3 6-5.5 6-9 0-4-4-7-6-9z"/></svg>
+      <span>اليلك</span>
+    </a>
+    <a href="gallery.html" class="nav-link" aria-label="الذكريات">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+      <span>الذكريات</span>
+    </a>
+    <a href="music.html" class="nav-link" aria-label="الموسيقى">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+      <span>الموسيقى</span>
+    </a>
+  </nav>
+
+  <main class="page-wrapper">
+    <h1 class="display-title display-title--1 text-gradient-rose reveal">باقي على يوم ملكتي</h1>
+
+    <!-- Hourglass -->
+    <div class="hourglass-wrap reveal reveal-delay-1" aria-hidden="true">
+      <div class="hourglass-outer"></div>
+      <div class="hourglass-glass">
+        <div class="hourglass-sand-top" id="sandTop"></div>
+        <div class="hourglass-sand-bottom" id="sandBottom"></div>
+      </div>
+      <div class="hourglass-stream"></div>
+      <div class="hourglass-glow"></div>
+      <div class="hourglass-top-cap"></div>
+      <div class="hourglass-bottom-cap"></div>
+    </div>
+
+    <!-- Counters -->
+    <div class="countdown-grid reveal reveal-delay-2">
+      <div class="countdown-box glass-card">
+        <span class="countdown-value" id="days">00</span>
+        <span class="countdown-label">يوم</span>
+      </div>
+      <span class="countdown-sep">:</span>
+      <div class="countdown-box glass-card">
+        <span class="countdown-value" id="hours">00</span>
+        <span class="countdown-label">ساعة</span>
+      </div>
+      <span class="countdown-sep">:</span>
+      <div class="countdown-box glass-card">
+        <span class="countdown-value" id="minutes">00</span>
+        <span class="countdown-label">دقيقة</span>
+      </div>
+      <span class="countdown-sep">:</span>
+      <div class="countdown-box glass-card">
+        <span class="countdown-value" id="seconds">00</span>
+        <span class="countdown-label">ثانية</span>
+      </div>
+    </div>
+
+    <!-- Daily Message -->
+    <div class="glass-card reveal reveal-delay-3" id="dailyMessage" style="max-width:500px; width:100%; text-align:center;">
+      <div class="message-icon" aria-hidden="true"></div>
+      <p class="body-text" id="messageText"></p>
+    </div>
+
+    <!-- Wishes Chat -->
+    <div class="reveal reveal-delay-4" style="width:100%; max-width:600px;">
+      <h3 class="display-title display-title--2 text-gradient-purple" style="text-align:center; margin-bottom:var(--space-md);">صندوق رسائل شودي</h3>
+      <div class="chat-container glass-card" id="wishesBox">
+        <div class="chat-messages" id="wishesList"></div>
+        <div class="chat-input-row">
+          <input type="text" class="input" id="wishInput" placeholder="اكتب رسالة شودي..." maxlength="100" aria-label="اكتب رسالة شودي">
+          <button class="btn btn--primary" id="wishBtn" type="button" aria-label="إرسال الرسالة">أرسل</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Thought Counter -->
+    <div class="glass-card reveal reveal-delay-5" style="max-width:400px; width:100%; display:flex; align-items:center; gap:var(--space-md); position:relative; overflow:hidden;">
+      <div class="thought-icon" aria-hidden="true"></div>
+      <div style="flex:1;">
+        <span class="label-text">فكرت فيكِ اليوم</span>
+        <span class="display-title display-title--3" id="thoughtCount" style="margin-left:var(--space-xs);">0</span>
+        <span class="label-text">مرة</span>
+      </div>
+      <div style="position:absolute; bottom:0; left:0; width:100%; height:4px; background:rgba(255,143,171,0.15); border-radius:0 0 var(--radius-lg) var(--radius-lg);">
+        <div id="thoughtFill" style="height:100%; width:0%; background:linear-gradient(90deg, #ff006e, #ff8fab); border-radius:inherit; transition:width 0.5s ease;"></div>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="js/engine3d.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/core.js"></script>
+  <script>
+    if (window.Engine3D) Engine3D.init();
+    /* === countdown.js === */
+    const BIRTHDAY = new Date('2026-11-01T00:00:00');
+
+    const dailyMessages = [
+      "باقي أيام قليلة ونحتفل بأجمل يوم في حياتي",
+      "كل يوم يمر يزيد شوقي ليوم ميلادك",
+      "أنتِ أجمل هدية حصلت عليها في حياتي",
+      "يوم ميلادك = بداية سنة جديدة من السعادة",
+      "لا يوجد شيء أجمل من الاحتفال بكِ",
+      "قلبي يخفق بسرعة كلما اقترب موعد فرحتنا",
+      "أعدكِ بأجمل يوم ميلاد في حياتكِ",
+      "أنتِ تستحقين كل الحب في هذا العالم"
+    ];
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initCountdown();
+      initDailyMessage();
+      initThoughtCounter();
+    });
+
+    /* ---- Countdown ---- */
+    function initCountdown() {
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+    }
+
+    function updateCountdown() {
+      const now = new Date();
+      const diff = BIRTHDAY - now;
+
+      if (diff <= 0) {
+        document.getElementById('days').textContent = '00';
+        document.getElementById('hours').textContent = '00';
+        document.getElementById('minutes').textContent = '00';
+        document.getElementById('seconds').textContent = '00';
+        document.querySelector('.display-title').textContent = 'اليوم هو يومكِ يا ملكتي!';
+        return;
+      }
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+      const daysEl = document.getElementById('days');
+      const hoursEl = document.getElementById('hours');
+      const minutesEl = document.getElementById('minutes');
+      const secondsEl = document.getElementById('seconds');
+
+      if (daysEl) daysEl.textContent = Core.pad(days);
+      if (hoursEl) hoursEl.textContent = Core.pad(hours);
+      if (minutesEl) minutesEl.textContent = Core.pad(minutes);
+      if (secondsEl) secondsEl.textContent = Core.pad(seconds);
+
+      const totalSeconds = Math.floor(diff / 1000);
+      const maxSeconds = 30 * 24 * 60 * 60;
+      const percentage = Math.max(0, Math.min(100, (totalSeconds / maxSeconds) * 100));
+
+      const sandTop = document.getElementById('sandTop');
+      const sandBottom = document.getElementById('sandBottom');
+
+      if (sandTop && sandBottom) {
+        sandTop.style.height = percentage + '%';
+        sandBottom.style.height = (100 - percentage) + '%';
+      }
+    }
+
+    /* ---- Daily Message ---- */
+    function initDailyMessage() {
+      const dayIndex = new Date().getDate() % dailyMessages.length;
+      const message = dailyMessages[dayIndex];
+      const textElement = document.getElementById('messageText');
+      if (!textElement) return;
+
+      let index = 0;
+      textElement.textContent = '';
+
+      function typeMessage() {
+        if (index < message.length) {
+          textElement.textContent += message.charAt(index);
+          index++;
+          setTimeout(typeMessage, 80);
+        }
+      }
+
+      setTimeout(typeMessage, 500);
+    }
+
+    /* ---- Thought Counter ---- */
+    function initThoughtCounter() {
+      const counter = document.getElementById('thoughtCount');
+      const fill = document.getElementById('thoughtFill');
+      if (!counter) return;
+
+      let count = parseInt(localStorage.getItem('thoughtCount') || '0');
+      updateThoughtDisplay(count);
+
+      setInterval(() => {
+        count++;
+        localStorage.setItem('thoughtCount', count);
+        updateThoughtDisplay(count);
+      }, 3000);
+    }
+
+    function updateThoughtDisplay(count) {
+      const counter = document.getElementById('thoughtCount');
+      const fill = document.getElementById('thoughtFill');
+      if (counter) counter.textContent = count.toLocaleString('ar-SA');
+      if (fill) fill.style.width = Math.min(100, (count % 100)) + '%';
+    }
+
+    /* ---- Wish DOM helpers ---- */
+    function addWishToDOM(wish) {
+      const list = document.getElementById('wishesList');
+      if (!list) return;
+
+      const item = document.createElement('div');
+      item.className = 'wish-item chat-message';
+      item.setAttribute('data-id', wish.id || wish.timestamp);
+
+      item.innerHTML = `
+        <div class="message-content">
+          <span class="message-text">${escapeHtml(wish.text)}</span>
+          <span class="message-time">${wish.time || ''}</span>
+        </div>
+      `;
+
+      list.appendChild(item);
+    }
+
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    /* ---- Mini Confetti ---- */
+    function createMiniConfetti(element) {
+      const rect = element.getBoundingClientRect();
+      const colors = ['#ff006e', '#ff8fab', '#9d4edd', '#c8b6ff'];
+
+      for (let i = 0; i < 15; i++) {
+        const confetti = document.createElement('div');
+        confetti.style.cssText = `
+          position: fixed;
+          left: ${rect.left + rect.width / 2}px;
+          top: ${rect.top}px;
+          width: 8px;
+          height: 8px;
+          background: ${colors[Math.floor(Math.random() * colors.length)]};
+          border-radius: 50%;
+          pointer-events: none;
+          z-index: 1000;
+        `;
+
+        document.body.appendChild(confetti);
+
+        const angle = (Math.random() - 0.5) * Math.PI * 2;
+        const velocity = 50 + Math.random() * 100;
+        const vx = Math.cos(angle) * velocity;
+        const vy = Math.sin(angle) * velocity - 100;
+
+        let x = 0, y = 0;
+        let opacity = 1;
+
+        function animate() {
+          x += vx * 0.016;
+          y += vy * 0.016 + 50 * 0.016 * 0.016;
+          opacity -= 0.02;
+
+          confetti.style.transform = `translate(${x}px, ${y}px)`;
+          confetti.style.opacity = opacity;
+
+          if (opacity > 0) requestAnimationFrame(animate);
+          else confetti.remove();
+        }
+
+        requestAnimationFrame(animate);
+      }
+    }
+  </script>
+
+  <!-- Firebase Realtime Chat -->
+  <script type="module">
+    import { pushWish, onWishUpdate } from './js/firebase.js';
+
+    function loadWishesRealtime() {
+      const wishesList = document.getElementById('wishesList');
+      if (!wishesList) return;
+
+      onWishUpdate((snapshot) => {
+        const data = snapshot.val();
+        wishesList.innerHTML = '';
+
+        if (data) {
+          const wishes = Object.values(data).sort((a, b) => a.timestamp - b.timestamp);
+          wishes.forEach(wish => addWishToDOM(wish));
+          wishesList.scrollTop = wishesList.scrollHeight;
+        }
+      });
+    }
+
+    function addWishRealtime(text) {
+      const wishData = {
+        text: text,
+        date: new Date().toLocaleDateString('ar-SA'),
+        time: new Date().toLocaleTimeString('ar-SA', { hour: '2-digit', minute: '2-digit' }),
+        timestamp: Date.now()
+      };
+      pushWish(wishData);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const wishesList = document.getElementById('wishesList');
+      const wishInput = document.getElementById('wishInput');
+      const wishBtn = document.getElementById('wishBtn');
+
+      if (wishesList) loadWishesRealtime();
+
+      if (wishBtn && wishInput) {
+        wishBtn.addEventListener('click', () => {
+          const text = wishInput.value.trim();
+          if (text) {
+            addWishRealtime(text);
+            wishInput.value = '';
+            createMiniConfetti(wishBtn);
+          }
+        });
+
+        wishInput.addEventListener('keypress', (e) => {
+          if (e.key === 'Enter') wishBtn.click();
+        });
+      }
+    });
+  </script>
+</body>
+</html>

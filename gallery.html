@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#fff0f5">
+  <title>ذكرياتنا — شودي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/core.css">
+  <style>
+    .page-wrapper {
+      position: relative;
+      z-index: 10;
+      min-height: 100vh;
+      padding: var(--space-xl) var(--space-md) calc(var(--space-xl) + 80px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-xl);
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: var(--text-lg);
+      color: #ff8fab;
+      text-align: center;
+      margin-bottom: var(--space-md);
+    }
+
+    /* Film Frame */
+    .film-section {
+      width: 100%;
+      max-width: 700px;
+      text-align: center;
+    }
+
+    .film-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16/9;
+      background: rgba(255, 143, 171, 0.1);
+      border: 2px solid rgba(255, 143, 171, 0.25);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      cursor: pointer;
+      transition: border-color var(--duration-base), box-shadow var(--duration-base);
+    }
+
+    .film-frame:hover {
+      border-color: rgba(255, 143, 171, 0.5);
+      box-shadow: 0 0 40px rgba(255, 0, 110, 0.2);
+    }
+
+    .film-photo {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .film-placeholder {
+      text-align: center;
+      color: #9d4edd;
+      font-size: var(--text-base);
+    }
+
+    .film-placeholder span {
+      display: block;
+      margin-top: var(--space-sm);
+    }
+
+    .film-play-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: rgba(255, 143, 171, 0.15);
+      border: 2px solid rgba(255, 143, 171, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto var(--space-sm);
+      transition: transform var(--duration-base), background var(--duration-base);
+    }
+
+    .film-frame:hover .film-play-icon {
+      transform: scale(1.1);
+      background: rgba(255, 143, 171, 0.25);
+    }
+
+    .film-play-icon svg {
+      width: 24px;
+      height: 24px;
+      fill: #ff006e;
+      margin-right: -2px;
+    }
+
+    .film-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(255, 240, 245, 0.5);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      opacity: 1;
+      transition: opacity var(--duration-base);
+    }
+
+    .film-frame.playing .film-overlay {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .film-progress {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0%;
+      height: 4px;
+      background: linear-gradient(90deg, #ff006e, #ff8fab);
+      transition: width var(--duration-base);
+    }
+
+    .film-vintage {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle, transparent 50%, rgba(196,154,166,0.08) 100%),
+        repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(196,154,166,0.02) 2px, rgba(196,154,166,0.02) 4px);
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.5s;
+    }
+
+    .film-frame.playing .film-vintage {
+      opacity: 1;
+      animation: vintageFlicker 0.5s ease-in-out infinite;
+    }
+
+    @keyframes vintageFlicker {
+      0%, 100% { opacity: 0.8; }
+      50% { opacity: 1; }
+    }
+
+    .film-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+      flex-wrap: wrap;
+    }
+
+    .film-btn {
+      padding: var(--space-sm) var(--space-md);
+      background: rgba(255, 143, 171, 0.12);
+      border: 1px solid rgba(255, 143, 171, 0.25);
+      border-radius: var(--radius-xl);
+      color: #4a0e2e;
+      font-family: var(--font-display);
+      font-size: var(--text-sm);
+      cursor: pointer;
+      transition: all var(--duration-base);
+      min-height: 44px;
+      min-width: 48px;
+    }
+
+    .film-btn:hover {
+      background: rgba(255, 143, 171, 0.22);
+      transform: translateY(-2px);
+    }
+
+    .film-status {
+      font-size: var(--text-xs);
+      color: #6b2d4a;
+    }
+
+    /* Gallery Grid */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: var(--space-md);
+      width: 100%;
+      max-width: 900px;
+    }
+
+    .gallery-item {
+      position: relative;
+      aspect-ratio: 1;
+      background: rgba(255, 143, 171, 0.08);
+      border: 1px solid rgba(255, 143, 171, 0.18);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform var(--duration-base), border-color var(--duration-base), box-shadow var(--duration-base);
+    }
+
+    .gallery-item:hover {
+      transform: translateY(-8px) scale(1.02);
+      border-color: rgba(255, 143, 171, 0.4);
+      box-shadow: 0 0 40px rgba(255, 0, 110, 0.2);
+    }
+
+    .item-photo {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #6b2d4a;
+      gap: var(--space-sm);
+    }
+
+    .item-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: rgba(255, 143, 171, 0.12);
+      border: 1px solid rgba(255, 143, 171, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .item-icon svg {
+      width: 22px;
+      height: 22px;
+      fill: #6b2d4a;
+    }
+
+    .item-text {
+      font-size: var(--text-sm);
+    }
+
+    .item-overlay {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      padding: var(--space-md);
+      background: linear-gradient(transparent, rgba(255, 240, 245, 0.95));
+      transform: translateY(100%);
+      transition: transform var(--duration-base);
+    }
+
+    .gallery-item:hover .item-overlay {
+      transform: translateY(0);
+    }
+
+    .item-date, .item-place, .item-memory {
+      font-size: var(--text-xs);
+      color: #4a0e2e;
+      margin-bottom: 3px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .item-overlay .dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #ff006e;
+      flex-shrink: 0;
+    }
+
+    /* Story Modal */
+    .story-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(255, 240, 245, 0.92);
+      z-index: var(--z-modal);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--duration-base);
+      padding: var(--space-md);
+    }
+
+    .story-modal.show {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .story-content {
+      background: rgba(255, 255, 255, 0.55);
+      border: 1px solid rgba(255, 143, 171, 0.25);
+      border-radius: var(--radius-lg);
+      padding: var(--space-xl);
+      max-width: 480px;
+      width: 100%;
+      text-align: center;
+      backdrop-filter: blur(20px);
+      transform: scale(0.9);
+      transition: transform var(--duration-base);
+    }
+
+    .story-modal.show .story-content {
+      transform: scale(1);
+    }
+
+    .story-title {
+      font-family: var(--font-display);
+      font-size: var(--text-lg);
+      color: #ff006e;
+      margin-bottom: var(--space-md);
+    }
+
+    .story-text {
+      font-size: var(--text-base);
+      color: #4a0e2e;
+      line-height: 2;
+      margin-bottom: var(--space-lg);
+    }
+
+    .story-close {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-lg);
+      font-family: var(--font-display);
+      font-size: var(--text-base);
+      font-weight: 600;
+      color: #ffffff;
+      background: linear-gradient(135deg, rgba(255,0,110,0.8), rgba(157,78,221,0.85));
+      border: 1px solid rgba(255, 143, 171, 0.35);
+      border-radius: var(--radius-xl);
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: transform var(--duration-fast), box-shadow var(--duration-base);
+      box-shadow: 0 4px 15px rgba(255, 0, 110, 0.2);
+      min-height: 44px;
+      min-width: 48px;
+    }
+
+    .story-close:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 20px rgba(255, 0, 110, 0.35);
+    }
+
+    /* Compare Slider */
+    .compare-section {
+      width: 100%;
+      max-width: 600px;
+      text-align: center;
+    }
+
+    .compare-slider {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4/3;
+      background: rgba(255, 143, 171, 0.08);
+      border: 1px solid rgba(255, 143, 171, 0.18);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      cursor: col-resize;
+      touch-action: none;
+    }
+
+    .compare-before, .compare-after {
+      position: absolute;
+      top: 0;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .compare-before {
+      left: 0;
+      width: 50%;
+      background: linear-gradient(135deg, rgba(157,78,221,0.15), rgba(255,0,110,0.1));
+      z-index: 2;
+    }
+
+    .compare-after {
+      right: 0;
+      width: 50%;
+      background: linear-gradient(135deg, rgba(255,143,171,0.15), rgba(157,78,221,0.1));
+      z-index: 1;
+    }
+
+    .compare-photo {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #6b2d4a;
+      font-size: var(--text-base);
+    }
+
+    .compare-handle {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 40px;
+      height: 100%;
+      z-index: 3;
+      cursor: col-resize;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      touch-action: none;
+    }
+
+    .handle-line {
+      width: 2px;
+      height: 100%;
+      background: #ff8fab;
+      box-shadow: 0 0 10px rgba(255, 0, 110, 0.3);
+    }
+
+    .handle-circle {
+      position: absolute;
+      width: 44px;
+      height: 44px;
+      background: #ff8fab;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 20px rgba(255, 0, 110, 0.3);
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    .handle-circle svg {
+      width: 18px;
+      height: 18px;
+      fill: #4a0e2e;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .gallery-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .film-frame {
+        aspect-ratio: 4/3;
+      }
+
+      .story-content {
+        margin: var(--space-sm);
+        padding: var(--space-lg);
+      }
+    }
+  </style>
+</head>
+<body data-page="gallery" data-palette="lilac">
+  <div id="bg3d" aria-hidden="true"></div>
+
+  <nav class="cinematic-nav" aria-label="التنقل الرئيسي">
+    <a href="index.html" class="nav-link" aria-label="الرئيسية"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span>الرئيسية</span></a>
+    <a href="countdown.html" class="nav-link" aria-label="العد التنازلي"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>العد</span></a>
+    <a href="hero.html" class="nav-link" aria-label="ملكتي"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span>ملكتي</span></a>
+    <a href="lily.html" class="nav-link" aria-label="اليلك"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C10 4 6 7 6 11c0 3.5 2.5 6 6 9 3.5-3 6-5.5 6-9 0-4-4-7-6-9z"/></svg><span>اليلك</span></a>
+    <a href="gallery.html" class="nav-link active" aria-label="الذكريات"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg><span>الذكريات</span></a>
+    <a href="music.html" class="nav-link" aria-label="الموسيقى"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg><span>الموسيقى</span></a>
+  </nav>
+
+  <main class="page-wrapper">
+    <h1 class="display-title display-title--1 text-gradient-purple reveal">ذكرياتنا الجميلة</h1>
+
+    <!-- Film Frame -->
+    <div class="film-section reveal reveal-delay-1">
+      <div class="film-frame" id="filmFrame" role="button" tabindex="0" aria-label="اطار الفيلم، اضغط لتشغيل او ايقاف">
+        <div class="film-photo" id="filmPhoto">
+          <div class="film-placeholder">
+            <div class="film-play-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M8 5v14l11-7z"/></svg>
+            </div>
+            <span>اضغط لتشغيل الفيلم</span>
+          </div>
+        </div>
+        <div class="film-overlay">
+          <div class="film-play-icon" id="filmPlay" aria-hidden="true">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M8 5v14l11-7z"/></svg>
+          </div>
+          <div class="film-progress" id="filmProgress" aria-hidden="true"></div>
+        </div>
+        <div class="film-vintage" id="filmVintage" aria-hidden="true"></div>
+      </div>
+      <div class="film-controls">
+        <button class="film-btn" id="playBtn" aria-label="تشغيل الفيلم">تشغيل</button>
+        <button class="film-btn" id="pauseBtn" aria-label="ايقاف الفيلم">ايقاف</button>
+        <div class="film-status" id="filmStatus" aria-live="polite">جاهز للعرض</div>
+      </div>
+    </div>
+
+    <!-- Gallery Grid -->
+    <div class="gallery-grid" id="galleryGrid">
+      <div class="gallery-item" data-story="اول لقاء - المكان: ... التاريخ: ..." role="button" tabindex="0" aria-label="فتح قصة الصورة: اول لقاء">
+        <div class="item-photo">
+          <div class="item-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg>
+          </div>
+          <span class="item-text">اضف صورة هنا</span>
+        </div>
+        <div class="item-overlay">
+          <div class="item-date"><span class="dot" aria-hidden="true"></span>التاريخ</div>
+          <div class="item-place"><span class="dot" aria-hidden="true"></span>المكان</div>
+          <div class="item-memory"><span class="dot" aria-hidden="true"></span>الذكرى</div>
+        </div>
+      </div>
+      <div class="gallery-item" data-story="رحلة معاً - اجمل ايام العمر" role="button" tabindex="0" aria-label="فتح قصة الصورة: رحلة معاً">
+        <div class="item-photo">
+          <div class="item-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg>
+          </div>
+          <span class="item-text">اضف صورة هنا</span>
+        </div>
+        <div class="item-overlay">
+          <div class="item-date"><span class="dot" aria-hidden="true"></span>التاريخ</div>
+          <div class="item-place"><span class="dot" aria-hidden="true"></span>المكان</div>
+          <div class="item-memory"><span class="dot" aria-hidden="true"></span>الذكرى</div>
+        </div>
+      </div>
+      <div class="gallery-item" data-story="يوم لا يُنسى - ضحكنا كثيراً" role="button" tabindex="0" aria-label="فتح قصة الصورة: يوم لا يُنسى">
+        <div class="item-photo">
+          <div class="item-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg>
+          </div>
+          <span class="item-text">اضف صورة هنا</span>
+        </div>
+        <div class="item-overlay">
+          <div class="item-date"><span class="dot" aria-hidden="true"></span>التاريخ</div>
+          <div class="item-place"><span class="dot" aria-hidden="true"></span>المكان</div>
+          <div class="item-memory"><span class="dot" aria-hidden="true"></span>الذكرى</div>
+        </div>
+      </div>
+      <div class="gallery-item" data-story="لحظة سعيدة - القلب يدق بقوة" role="button" tabindex="0" aria-label="فتح قصة الصورة: لحظة سعيدة">
+        <div class="item-photo">
+          <div class="item-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg>
+          </div>
+          <span class="item-text">اضف صورة هنا</span>
+        </div>
+        <div class="item-overlay">
+          <div class="item-date"><span class="dot" aria-hidden="true"></span>التاريخ</div>
+          <div class="item-place"><span class="dot" aria-hidden="true"></span>المكان</div>
+          <div class="item-memory"><span class="dot" aria-hidden="true"></span>الذكرى</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Before/After Compare -->
+    <div class="compare-section reveal reveal-delay-2">
+      <h3 class="section-title">قبل وبعد</h3>
+      <div class="compare-slider" id="compareSlider" role="slider" aria-label="مقارنة قبل وبعد" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" tabindex="0">
+        <div class="compare-before">
+          <div class="compare-photo">
+            <span>قبل</span>
+          </div>
+        </div>
+        <div class="compare-after">
+          <div class="compare-photo">
+            <span>بعد</span>
+          </div>
+        </div>
+        <div class="compare-handle" id="compareHandle" aria-hidden="true">
+          <div class="handle-line"></div>
+          <div class="handle-circle">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M9 5l-7 7 7 7V5zm6 14l7-7-7-7v14z"/></svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="js/engine3d.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/core.js"></script>
+  <script>
+  (function() {
+    'use strict';
+    if (window.Engine3D) Engine3D.init();
+
+    /* ---- Film ---- */
+    let isPlaying = false;
+    let filmInterval = null;
+    const filmPhotos = [
+      { text: 'اول لقاء' },
+      { text: 'غروب الشمس' },
+      { text: 'احتفال' },
+      { text: 'ورد الليلك' },
+      { text: 'لحظة مميزة' },
+      { text: 'ليلة هادئة' }
+    ];
+    let currentPhotoIndex = 0;
+
+    function initFilm() {
+      const frame = document.getElementById('filmFrame');
+      const playBtn = document.getElementById('playBtn');
+      const pauseBtn = document.getElementById('pauseBtn');
+      const filmPlay = document.getElementById('filmPlay');
+
+      frame.addEventListener('click', () => {
+        if (!isPlaying) startFilm();
+        else pauseFilm();
+      });
+
+      frame.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          if (!isPlaying) startFilm();
+          else pauseFilm();
+        }
+      });
+
+      playBtn.addEventListener('click', startFilm);
+      pauseBtn.addEventListener('click', pauseFilm);
+      if (filmPlay) {
+        filmPlay.addEventListener('click', (e) => {
+          e.stopPropagation();
+          startFilm();
+        });
+      }
+    }
+
+    function startFilm() {
+      if (isPlaying) return;
+
+      isPlaying = true;
+      const frame = document.getElementById('filmFrame');
+      const status = document.getElementById('filmStatus');
+
+      frame.classList.add('playing');
+      status.textContent = 'جارٍ العرض...';
+
+      filmInterval = setInterval(() => {
+        currentPhotoIndex = (currentPhotoIndex + 1) % filmPhotos.length;
+        updateFilmPhoto();
+        updateProgress();
+      }, 2000);
+
+      updateFilmPhoto();
+      updateProgress();
+    }
+
+    function pauseFilm() {
+      isPlaying = false;
+      const frame = document.getElementById('filmFrame');
+      const status = document.getElementById('filmStatus');
+
+      frame.classList.remove('playing');
+      status.textContent = 'متوقف مؤقتاً';
+
+      if (filmInterval) {
+        clearInterval(filmInterval);
+        filmInterval = null;
+      }
+    }
+
+    function updateFilmPhoto() {
+      const photo = document.getElementById('filmPhoto');
+      const current = filmPhotos[currentPhotoIndex];
+
+      photo.innerHTML = `
+        <div style="text-align: center; animation: fadeIn 0.5s;">
+          <div style="font-family: var(--font-display); font-size: clamp(1.5rem, 5vw, 2rem); color: #ff006e; margin-bottom: var(--space-sm);">${current.text}</div>
+        </div>
+      `;
+    }
+
+    function updateProgress() {
+      const progress = document.getElementById('filmProgress');
+      const percentage = ((currentPhotoIndex + 1) / filmPhotos.length) * 100;
+      progress.style.width = percentage + '%';
+    }
+
+    /* ---- Gallery Items ---- */
+    function initGalleryItems() {
+      const items = document.querySelectorAll('.gallery-item');
+
+      items.forEach(item => {
+        item.addEventListener('click', () => {
+          const story = item.getAttribute('data-story');
+          showStoryModal(story);
+        });
+
+        item.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            const story = item.getAttribute('data-story');
+            showStoryModal(story);
+          }
+        });
+      });
+    }
+
+    function showStoryModal(story) {
+      const existing = document.querySelector('.story-modal');
+      if (existing) existing.remove();
+
+      const modal = document.createElement('div');
+      modal.className = 'story-modal';
+      modal.setAttribute('role', 'dialog');
+      modal.setAttribute('aria-modal', 'true');
+      modal.setAttribute('aria-label', 'قصة اللحظة');
+      modal.innerHTML = `
+        <div class="story-content">
+          <div class="story-title">قصة هذه اللحظة</div>
+          <div class="story-text">${story}</div>
+          <button class="story-close" aria-label="اغلاق النافذة">اغلق</button>
+        </div>
+      `;
+
+      document.body.appendChild(modal);
+
+      requestAnimationFrame(() => {
+        modal.classList.add('show');
+        modal.querySelector('.story-close').focus();
+      });
+
+      modal.querySelector('.story-close').addEventListener('click', () => {
+        modal.classList.remove('show');
+        setTimeout(() => modal.remove(), 300);
+      });
+
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) {
+          modal.classList.remove('show');
+          setTimeout(() => modal.remove(), 300);
+        }
+      });
+
+      modal.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          modal.classList.remove('show');
+          setTimeout(() => modal.remove(), 300);
+        }
+      });
+    }
+
+    /* ---- Compare Slider ---- */
+    function initCompareSlider() {
+      const slider = document.getElementById('compareSlider');
+      const handle = document.getElementById('compareHandle');
+      const before = slider.querySelector('.compare-before');
+
+      if (!slider || !handle || !before) return;
+
+      let isDragging = false;
+
+      function updateSlider(clientX) {
+        const rect = slider.getBoundingClientRect();
+        const x = clientX - rect.left;
+        let percentage = (x / rect.width) * 100;
+        percentage = Math.max(5, Math.min(95, percentage));
+
+        before.style.width = percentage + '%';
+        handle.style.left = percentage + '%';
+        slider.setAttribute('aria-valuenow', Math.round(percentage));
+      }
+
+      handle.addEventListener('mousedown', () => isDragging = true);
+      document.addEventListener('mouseup', () => isDragging = false);
+
+      slider.addEventListener('mousemove', (e) => {
+        if (!isDragging) return;
+        updateSlider(e.clientX);
+      });
+
+      handle.addEventListener('touchstart', () => isDragging = true, { passive: true });
+      document.addEventListener('touchend', () => isDragging = false);
+
+      slider.addEventListener('touchmove', (e) => {
+        if (!isDragging) return;
+        updateSlider(e.touches[0].clientX);
+      }, { passive: true });
+
+      // Keyboard support
+      slider.addEventListener('keydown', (e) => {
+        const rect = slider.getBoundingClientRect();
+        const currentLeft = parseFloat(handle.style.left) || 50;
+        let newPct = currentLeft;
+
+        if (e.key === 'ArrowLeft') {
+          newPct = Math.max(5, currentLeft - 5);
+        } else if (e.key === 'ArrowRight') {
+          newPct = Math.min(95, currentLeft + 5);
+        } else if (e.key === 'Home') {
+          newPct = 5;
+        } else if (e.key === 'End') {
+          newPct = 95;
+        }
+
+        if (newPct !== currentLeft) {
+          e.preventDefault();
+          before.style.width = newPct + '%';
+          handle.style.left = newPct + '%';
+          slider.setAttribute('aria-valuenow', Math.round(newPct));
+        }
+      });
+    }
+
+    /* ---- Init ---- */
+    document.addEventListener('DOMContentLoaded', () => {
+      initFilm();
+      initGalleryItems();
+      initCompareSlider();
+    });
+  })();
+  </script>
+</body>
+</html>
